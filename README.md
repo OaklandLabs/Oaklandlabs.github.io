@@ -3,7 +3,7 @@
 Static marketing + compliance website for **Oakland Labs LLC** and its apps — **Provenant**
 (a collection-management app for sports memorabilia and autographs), **Timepiece Tracker**
 (a watch-collection tracker), **Housepour** (a home bar tracker), and **Binderly - Card
-Collection** (a Pokémon TCG collection tracker, coming soon). Hosted on **GitHub Pages** at the custom domain
+Collection** (a multi-game trading card collection tracker, coming soon). Hosted on **GitHub Pages** at the custom domain
 **[oaklandlabs.app](https://oaklandlabs.app)**.
 
 Each app owns a directory (`provenant/`, `timepiece/`, `binderly/`, `housepour/`) holding its own landing page, legal pages,
@@ -23,6 +23,7 @@ and deep-link/email landing pages. The root-level `privacy.html` / `terms.html` 
   on each app landing page, `WebPage` on legal/support pages). Keep App Store links and
   availability in the JSON-LD in sync with the visible copy. Deep-link and unsubscribe pages
   stay `noindex`.
+- Store screenshot galleries use WebP images in `assets/screenshots/`. When a listing changes, update the gallery captions, alt text, and `screenshot` URLs in its app page together.
 
 There is **no build step** — the site is hand-authored HTML/CSS.
 

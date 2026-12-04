@@ -1,12 +1,26 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.provenant.app",
       "sha256_cert_fingerprints": [
         "96:90:86:E4:FF:57:D4:D4:96:E8:C1:BB:FA:44:5A:DC:B9:9B:31:1F:AB:5D:79:26:61:DD:7B:60:E2:C3:23:C1",
         "8F:C5:8A:39:A6:7E:EE:9A:72:46:DF:31:38:BA:A9:42:D0:6D:BE:37:C7:9E:E8:CA:91:11:20:D7:2D:02:51:FE"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.oaklandlabs.binderly",
+      "sha256_cert_fingerprints": [
+        "0C:A2:DB:2D:87:FF:E9:EB:95:43:51:14:A3:66:4A:19:6E:46:14:3B:F4:7E:64:DB:81:6A:96:16:47:82:F5:2D"
       ]
     }
   }

@@ -3,12 +3,38 @@
     "apps": [],
     "details": [
       {
-        "appIDs": ["3MV66VKC53.com.provenant.app"],
+        "appIDs": [
+          "3MV66VKC53.com.provenant.app"
+        ],
         "components": [
-          { "/": "/provenant/join", "comment": "Group invite links" },
-          { "/": "/provenant/join/*" },
-          { "/": "/provenant/profile", "comment": "Public profile links" },
-          { "/": "/provenant/profile/*" }
+          {
+            "/": "/provenant/join",
+            "comment": "Group invite links"
+          },
+          {
+            "/": "/provenant/join/*"
+          },
+          {
+            "/": "/provenant/profile",
+            "comment": "Public profile links"
+          },
+          {
+            "/": "/provenant/profile/*"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "3MV66VKC53.com.oaklandlabs.binderly"
+        ],
+        "components": [
+          {
+            "/": "/binderly/u",
+            "comment": "Public profile links"
+          },
+          {
+            "/": "/binderly/u/*"
+          }
         ]
       }
     ]

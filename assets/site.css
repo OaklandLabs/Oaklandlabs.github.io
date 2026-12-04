@@ -176,8 +176,10 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .page-app .hero-note a:hover { text-decoration: underline; }
 
 .page-app .features-section,
-.page-app .support-section { max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; width: 100%; }
-.page-app .features-section { border-top: 1px solid var(--border); }
+.page-app .support-section,
+.page-app .screenshots-section,
+.page-app .app-details { max-width: 1120px; margin: 0 auto; padding: 88px 24px 0; width: 100%; }
+.page-app .hero + section { border-top: 1px solid var(--border); }
 .page-app .divider { display: none; }
 .page-app .section-label { text-align: left; margin-bottom: 14px; }
 .page-app .section-title {
@@ -186,6 +188,25 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 }
 .page-app .section-sub { color: var(--text-2); max-width: 560px; margin-bottom: 44px; }
 .page-app .support-section .section-title { margin-bottom: 36px; }
+
+.screenshot-hint { color: var(--text-2); margin-bottom: 24px; }
+.screenshot-strip {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 76%); gap: 16px;
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--border-strong) var(--surface-2);
+    margin: 0 -4px; padding: 4px 4px 14px; scroll-padding-inline: 4px; list-style: none;
+}
+.screenshot-strip li { min-width: 0; scroll-snap-align: start; }
+.screenshot-strip a { display: block; border-radius: 16px; }
+.screenshot-strip img {
+    display: block; width: 100%; height: auto; border: 1px solid var(--border);
+    border-radius: 16px; background: var(--surface-2);
+}
+.screenshot-strip figcaption { color: var(--text-2); font-size: 0.9rem; line-height: 1.4; margin-top: 8px; }
+
+.app-details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 36px; margin-top: 30px; }
+.app-details-grid > div { border-top: 1px solid var(--border); padding-top: 18px; }
+.app-details-grid h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.app-details-grid p { color: var(--text-2); max-width: 58ch; }
 
 .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature-card {
@@ -336,10 +357,11 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
     .wrap { padding: 0 16px; }
     .nav { gap: 18px; }
     .nav a:not(.nav-cta) { display: none; }
-    .features-grid { grid-template-columns: 1fr; }
+    .features-grid, .app-details-grid { grid-template-columns: 1fr; }
     .page-app .hero { padding: 56px 16px 56px; }
     .page-app .app-icon { width: 104px; height: 104px; }
-    .page-app .features-section, .page-app .support-section { padding: 64px 16px 0; }
+    .page-app .features-section, .page-app .support-section,
+    .page-app .screenshots-section, .page-app .app-details { padding: 64px 16px 0; }
     .page-doc main { padding: 40px 16px 0; }
     .page-doc .section { padding: 24px 20px; }
     .page-doc .contact-card { padding: 24px; }

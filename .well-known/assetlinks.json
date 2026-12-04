@@ -20,7 +20,8 @@
       "namespace": "android_app",
       "package_name": "com.oaklandlabs.binderly",
       "sha256_cert_fingerprints": [
-        "0C:A2:DB:2D:87:FF:E9:EB:95:43:51:14:A3:66:4A:19:6E:46:14:3B:F4:7E:64:DB:81:6A:96:16:47:82:F5:2D"
+        "0C:A2:DB:2D:87:FF:E9:EB:95:43:51:14:A3:66:4A:19:6E:46:14:3B:F4:7E:64:DB:81:6A:96:16:47:82:F5:2D",
+        "42:E5:3E:6F:64:D3:6A:39:E7:2B:E0:95:9C:04:B3:A5:FA:43:FF:59:17:B5:AE:78:D9:48:D3:C4:47:A5:06:AE"
       ]
     }
   }

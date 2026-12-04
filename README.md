@@ -23,7 +23,7 @@ and deep-link/email landing pages. The root-level `privacy.html` / `terms.html` 
   on each app landing page, `WebPage` on legal/support pages). Keep App Store links and
   availability in the JSON-LD in sync with the visible copy. Deep-link and unsubscribe pages
   stay `noindex`.
-- Store screenshot galleries use WebP images in `assets/screenshots/`. When a listing changes, update the gallery captions, alt text, and `screenshot` URLs in its app page together.
+- Each app with a screenshot gallery uses one set of WebP images in `assets/screenshots/`. When updating a set, update the gallery captions, alt text, and `screenshot` URLs in its app page together.
 
 There is **no build step** — the site is hand-authored HTML/CSS.
 

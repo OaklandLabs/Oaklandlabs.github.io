@@ -190,21 +190,11 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .page-app .support-section .section-title { margin-bottom: 36px; }
 
 .screenshot-hint { color: var(--text-2); margin-bottom: 24px; }
-.screenshot-platform { font-size: 1rem; margin-bottom: 8px; }
-.screenshot-gallery { margin-top: 24px; }
-.screenshot-gallery + .screenshot-gallery { margin-top: 12px; }
-.screenshot-gallery summary {
-    padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px;
-    background: var(--surface); cursor: pointer; font-weight: 600;
-}
-.screenshot-gallery summary:hover { border-color: var(--border-strong); }
-.screenshot-gallery[open] summary { margin-bottom: 14px; }
 .screenshot-strip {
     display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 76%); gap: 16px;
     overflow-x: auto; scroll-snap-type: x proximity; scrollbar-color: var(--border-strong) var(--surface-2);
     margin: 0 -4px; padding: 4px 4px 14px; scroll-padding-inline: 4px; list-style: none;
 }
-.screenshot-strip--tablet { grid-auto-columns: min(22rem, 84%); }
 .screenshot-strip li { min-width: 0; scroll-snap-align: start; }
 .screenshot-strip a { display: block; border-radius: 16px; }
 .screenshot-strip img {

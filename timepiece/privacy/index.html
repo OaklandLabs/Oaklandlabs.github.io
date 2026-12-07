@@ -68,11 +68,11 @@
         </div>
 
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Timepiece Tracker by Oakland Labs LLC &mdash; Last Updated: July 2026</p>
+        <p class="last-updated">Timepiece Tracker by Oakland Labs LLC &mdash; Last Updated: December 2026</p>
 
         <div class="content">
             <h2>1. The short version</h2>
-            <p>Timepiece Tracker is a watch-collection tracker. Your collection is yours: we never sell, rent, or trade your personal data, and we never share your collection with advertisers. Using the app requires a free account (email address and username). On the free tier your watches, photos, and wear history stay on your device; only watches you choose to make public are uploaded, so other collectors can see them.</p>
+            <p>Timepiece Tracker is a watch-collection tracker. Your collection is yours: we never sell, rent, or trade your personal data, and we never share your collection with advertisers. Using the app requires a free account (email address and username). On the free tier your watches, photos, sales, and wear history stay on your device. The only collection data we upload is the watches you choose to make public, so other collectors can see them, and the wishlist items you turn alerts on for, so we can search for them. Purchase prices, sale prices, serial numbers, and notes are never shown to other collectors.</p>
 
             <h2>2. What we collect</h2>
             <div class="table-scroll">
@@ -91,34 +91,49 @@
                         <td>Required to create your account</td>
                     </tr>
                     <tr>
-                        <td>Collection data (watch details, purchase prices, service and accuracy records, wear log, wishlist, goals, achievements)</td>
+                        <td>Collection data (watch details, purchase and sale prices, selling fees, service and accuracy records, wear log, wishlist, goals, achievements)</td>
                         <td>The core function of the app</td>
-                        <td>On your device always; in our cloud only with sync enabled</td>
+                        <td>On your device always; in our cloud with Premium cloud sync, for watches you make public, and for wishlist items you turn alerts on for</td>
                     </tr>
                     <tr>
                         <td>Watch photos</td>
                         <td>Your gallery for each watch</td>
-                        <td>On your device always; in our cloud only with sync enabled</td>
+                        <td>On your device always; in our cloud with Premium cloud sync and for watches you make public</td>
                     </tr>
                     <tr>
-                        <td>Display name, username, avatar</td>
-                        <td>Public profiles and group leaderboards</td>
-                        <td>Only if you opt in to a public profile or join a group</td>
+                        <td>Username, display name, avatar, bio</td>
+                        <td>Your collector profile, follows, groups, and the Community feed</td>
+                        <td>Visible to other signed-in collectors unless you hide your profile</td>
                     </tr>
                     <tr>
-                        <td>Push notification token</td>
-                        <td>Delivering wishlist and service reminders</td>
+                        <td>Community activity (follows, likes, group memberships, blocks, and feed posts such as a public watch being added, listed, or sold)</td>
+                        <td>The Community feed, notifications, and group features</td>
+                        <td>Only when you use those features</td>
+                    </tr>
+                    <tr>
+                        <td>Push notification token and time zone</td>
+                        <td>Delivering notifications at a sensible local time</td>
                         <td>Only if you grant notification permission</td>
+                    </tr>
+                    <tr>
+                        <td>App activity (when you last opened the app and how many sessions you have had)</td>
+                        <td>Understanding how many people use the app, and timing reminder notifications</td>
+                        <td>Whenever you use the app while signed in</td>
+                    </tr>
+                    <tr>
+                        <td>Problem reports you send (your message, the category you pick, and your account email)</td>
+                        <td>Answering you</td>
+                        <td>Only when you use Report a Problem</td>
                     </tr>
                     <tr>
                         <td>Crash reports and diagnostics</td>
                         <td>Finding and fixing bugs</td>
-                        <td>Always (not tied to your collection contents)</td>
+                        <td>Always; linked to your account ID, not your collection contents</td>
                     </tr>
                     <tr>
                         <td>Product analytics events (screens viewed, features used)</td>
                         <td>Understanding which features are worth building on</td>
-                        <td>Always (aggregate; never your item details)</td>
+                        <td>Always; linked to your account ID, never your item details</td>
                     </tr>
                     <tr>
                         <td>Subscription status</td>
@@ -138,20 +153,22 @@
                 <li><strong>Google AdMob</strong> — advertising in the free tier. See section 5.</li>
                 <li><strong>Sentry</strong> — crash and error reporting.</li>
                 <li><strong>PostHog</strong> — product analytics.</li>
-                <li><strong>Resend</strong> — sending wishlist digest emails.</li>
+                <li><strong>Resend</strong> — sending account, wishlist digest, and support emails.</li>
                 <li><strong>Expo push notification service</strong> — delivering push alerts.</li>
-                <li><strong>eBay</strong> — when you search or view listings from your wishlist, that search is sent to eBay's public API. We participate in the eBay Partner Network, so listing links carry an affiliate tag and we may earn a commission on a resulting purchase at no additional cost to you.</li>
+                <li><strong>eBay</strong> — when you search or view listings from your wishlist, or refresh a watch's market value, the watch's brand, model, reference, and year are sent from our servers to eBay's public API. Nothing that identifies you is included. We participate in the eBay Partner Network, so listing links carry an affiliate tag and we may earn a commission on a resulting purchase at no additional cost to you.</li>
             </ul>
 
-            <h2>4. Cloud sync, public profiles, and groups</h2>
-            <p>Full cloud sync is a <strong>Premium</strong> feature. On the free tier, nothing about your collection leaves your device except watches you mark public. With Premium, your watches, wishlist, and photos are stored in our Supabase project so they can appear on your other devices. Rows are protected by row-level security — only your account can read them.</p>
-            <p>Public profiles and group leaderboards are also opt-in, and you choose which watches appear publicly. Leaderboards are built from aggregate statistics rather than your full item details.</p>
+            <h2>4. Cloud sync, profiles, and the Community</h2>
+            <p>Full cloud sync is a <strong>Premium</strong> feature. On the free tier, the only collection data that leaves your device is watches you mark public and wishlist items you turn alerts on for. With Premium, your watches, wishlist, sales, wear log, and photos are stored in our Supabase project so they can appear on your other devices. Rows are protected by row-level security — only your account can read them. You can pause backup or delete your cloud data at any time.</p>
+            <p>Every account has a collector profile (username, display name, avatar, and bio) that other signed-in collectors can see; you can hide it from My Profile. You choose which watches are public with a switch on each watch. Other collectors see a public watch's details and photos, but never its purchase price, sale price, serial number, or notes. When you add, list, or sell a public watch, a post appears in the Community feed (without any price). Group leaderboards are built from counts, not values. If you block someone, neither of you can see the other's profile, watches, or activity.</p>
 
             <h2>5. Advertising and tracking</h2>
             <p>The free tier shows banner ads served by Google AdMob; a premium subscription removes them. On iOS, we ask for App Tracking Transparency permission before any personalized advertising identifier is used. If you decline, ads still appear but are non-personalized. In regions covered by GDPR, we present Google's consent flow and honor the choice you make there. We do not give advertisers your email address or any part of your collection.</p>
 
             <h2>6. Emails and notifications</h2>
-            <p>If you enable wishlist alerts, we send a once-daily digest of new eBay listings matching your grail list, by push notification, email, or both. Every digest email carries a one-click unsubscribe link and header, and you can turn alerts off at any time under <strong>Settings → Notifications</strong> in the app. We do not send marketing email.</p>
+            <p>If you enable wishlist alerts, we send a once-daily digest of new eBay listings matching your grail list, by push notification, email, or both. Every digest email carries a one-click unsubscribe link and header, and you can turn alerts off at any time under <strong>Settings → Notifications</strong> in the app.</p>
+            <p>With push notifications on, we may also notify you when someone follows you, deliver the wear and service reminders you set up, and send an occasional nudge if you haven't opened the app in a while (at most once every few weeks). Likes and group activity appear in the app's notifications list. You can turn push notifications off in the app or in your device settings.</p>
+            <p>We send account and subscription messages by email or push regardless of your alert settings: password resets, account-deletion confirmations, and Premium notices such as a welcome, a failed payment, or an expired subscription. We do not send marketing email.</p>
 
             <h2>7. Your rights and controls</h2>
             <p>In the app you can export your collection as CSV, generate an insurance PDF, delete your cloud data while keeping your account, or permanently delete your account and everything in it. Full instructions are on our <a href="../delete-account/">Delete Account or Data</a> page.</p>

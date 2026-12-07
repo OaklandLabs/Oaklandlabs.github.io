@@ -325,6 +325,7 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
     width: 104px; height: 104px; border-radius: 24%; object-fit: cover; margin-bottom: 28px;
     box-shadow: 0 20px 40px -16px rgba(20,22,28,.35), 0 0 0 1px rgba(0,0,0,.06);
 }
+.app-icon.binderly-icon { border-radius: 0; box-shadow: none; }
 .page-card h1 {
     font-family: var(--serif); font-weight: 400;
     font-size: clamp(2.4rem, 6vw, 3.2rem); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 14px;

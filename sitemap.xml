@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://oaklandlabs.app/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -44,19 +44,19 @@
   </url>
   <url>
     <loc>https://oaklandlabs.app/privacy.html</loc>
-    <lastmod>2026-08-22</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://oaklandlabs.app/terms.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://oaklandlabs.app/delete-account.html</loc>
-    <lastmod>2026-07-17</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://oaklandlabs.app/timepiece/terms/</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

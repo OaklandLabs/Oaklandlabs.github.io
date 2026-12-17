@@ -23,7 +23,13 @@ and deep-link/email landing pages. The root-level `privacy.html` / `terms.html` 
   on each app landing page, `WebPage` on legal/support pages). Keep App Store links and
   availability in the JSON-LD in sync with the visible copy. Deep-link and unsubscribe pages
   stay `noindex`.
-- Each app with a screenshot gallery uses one set of WebP images in `assets/screenshots/`. When updating a set, update the gallery captions, alt text, and `screenshot` URLs in its app page together.
+- Each app with a screenshot gallery uses one set of WebP images in `assets/screenshots/`: the iPhone 6.9" App Store
+  screenshots from the app's repo, resized to 720 px wide (`cwebp -q 82 -resize 720 0`). When updating a set, update the
+  gallery captions (each plate's headline and subhead), alt text, and `screenshot` URLs in its app page together.
+- Each released app page has an **App info** panel and a **changelog** (`#changelog`, one `<details>` per version, newest
+  open). Entries are the release notes as shipped on the App Store, dated by App Store release. When a version ships, add
+  its entry, move the *Latest* tag, and update the hero's version link, the App info panel, and the JSON-LD
+  `softwareVersion` / `dateModified` together.
 
 There is **no build step** — the site is hand-authored HTML/CSS.
 

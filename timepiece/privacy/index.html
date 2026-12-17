@@ -72,7 +72,7 @@
 
         <div class="content">
             <h2>1. The short version</h2>
-            <p>Timepiece Tracker is a watch-collection tracker. Your collection is yours: we never sell, rent, or trade your personal data, and we never share your collection with advertisers. Using the app requires a free account (email address and username). On the free tier your watches, photos, sales, and wear history stay on your device. The only collection data we upload is the watches you choose to make public, so other collectors can see them, and the wishlist items you turn alerts on for, so we can search for them. Purchase prices, sale prices, serial numbers, and notes are never shown to other collectors.</p>
+            <p>Timepiece Tracker is a watch-collection tracker. Your collection is yours: we never sell, rent, or trade your personal data, and we never share your collection with advertisers. Using the app requires a free account (email address and username), which you can create with an email and password or by signing in with Apple or Google. On the free tier your watches, photos, sales, and wear history stay on your device. The only collection data we upload is the watches you choose to make public, so other collectors can see them, and the wishlist items you turn alerts on for, so we can search for them. Purchase prices, sale prices, serial numbers, and notes are never shown to other collectors.</p>
 
             <h2>2. What we collect</h2>
             <div class="table-scroll">
@@ -88,7 +88,12 @@
                     <tr>
                         <td>Email address</td>
                         <td>Account sign-in, password reset, and wishlist alert emails</td>
-                        <td>Required to create your account</td>
+                        <td>Required to create your account. If you sign in with Apple and choose Hide My Email, we receive an Apple private relay address instead of your real one</td>
+                    </tr>
+                    <tr>
+                        <td>Name</td>
+                        <td>Pre-filling your display name, which you can change or leave blank</td>
+                        <td>Only if you sign in with Apple or Google and choose to share it; stored with your account</td>
                     </tr>
                     <tr>
                         <td>Collection data (watch details, purchase and sale prices, selling fees, service and accuracy records, wear log, wishlist, goals, achievements)</td>
@@ -149,6 +154,7 @@
             <p>We use a small number of processors, each limited to the purpose listed:</p>
             <ul>
                 <li><strong>Supabase</strong> — authentication, cloud sync database, and photo storage.</li>
+                <li><strong>Apple (Sign in with Apple) and Google (Google Sign-In)</strong> — only if you choose to sign in with them. They confirm who you are and share your email address and, if you allow it, your name. We never receive your Apple or Google password, and we don't request access to any other data in those accounts.</li>
                 <li><strong>RevenueCat</strong> — subscription entitlement management (status only, no card data).</li>
                 <li><strong>Google AdMob</strong> — advertising in the free tier. See section 5.</li>
                 <li><strong>Sentry</strong> — crash and error reporting.</li>
@@ -171,7 +177,7 @@
             <p>We send account and subscription messages by email or push regardless of your alert settings: password resets, account-deletion confirmations, and Premium notices such as a welcome, a failed payment, or an expired subscription. We do not send marketing email.</p>
 
             <h2>7. Your rights and controls</h2>
-            <p>In the app you can export your collection as CSV, generate an insurance PDF, delete your cloud data while keeping your account, or permanently delete your account and everything in it. Full instructions are on our <a href="../delete-account/">Delete Account or Data</a> page.</p>
+            <p>In the app you can export your collection as CSV, generate an insurance PDF, delete your cloud data while keeping your account, or permanently delete your account and everything in it. If you signed in with Apple, deleting your account also revokes Timepiece Tracker's access to your Apple ID. Full instructions are on our <a href="../delete-account/">Delete Account or Data</a> page.</p>
             <p>California residents have the right to know what personal information we collect, to request its deletion, and to opt out of its sale — we do not sell personal information to anyone. EU and UK residents have rights under GDPR to access, correct, restrict the processing of, port, and erase their personal data. To exercise any of these rights, email <a href="mailto:support@oaklandlabs.app">support@oaklandlabs.app</a>; we respond within 30 days.</p>
 
             <h2>8. Retention and security</h2>

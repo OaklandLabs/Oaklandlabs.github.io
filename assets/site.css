@@ -17,8 +17,8 @@
     --border: #e0d6c0;
     --border-strong: #cbbe9f;
     --text: #14201a;
-    --text-2: #45504a;
-    --muted: #5f655d;
+    --text-2: #3c4741;
+    --muted: #525950;
     --accent: #0f5132;
     --accent-soft: #dfeadf;
     --gold: #85621f;
@@ -35,6 +35,8 @@
     --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --caps: 'Anton', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    --radius: 20px;
+    --radius-sm: 12px;
     color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -45,8 +47,8 @@
         --border: #26322b;
         --border-strong: #364539;
         --text: #efe9da;
-        --text-2: #bcc2b8;
-        --muted: #8f968c;
+        --text-2: #c6ccc2;
+        --muted: #a4ab9f;
         --accent: #8fd0a8;
         --accent-soft: #17291f;
         --gold: #d9b56a;
@@ -87,14 +89,15 @@ a { color: inherit; }
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--border);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; color: var(--text); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 650; font-size: 1.12rem; letter-spacing: -0.015em; color: var(--text); }
 .brand img { display: block; }
+.site-header .brand img { width: 48px; height: 48px; }
 .footer-brand .brand { width: fit-content; }
 .nav { display: flex; align-items: center; gap: 28px; }
-.nav a { text-decoration: none; font-size: 0.9rem; color: var(--text-2); font-weight: 500; transition: color .15s; }
+.nav a { text-decoration: none; font-size: 0.95rem; color: var(--text-2); font-weight: 500; transition: color .15s; }
 .nav a:hover, .nav a[aria-current] { color: var(--text); }
-.nav .nav-cta { color: var(--btn-text); background: var(--btn-bg); padding: 8px 16px; border-radius: 999px; font-weight: 600; }
+.nav .nav-cta { color: var(--btn-text); background: var(--btn-bg); padding: 9px 18px; border-radius: 999px; font-weight: 600; }
 .nav .nav-cta:hover { color: var(--btn-text); opacity: .88; }
 
 /* ── BUTTONS ── */
@@ -128,19 +131,20 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .store-btn-name, .store-btn .label span { font-size: 1rem; font-weight: 600; }
 
 /* ── FOOTER ── */
-.site-footer { border-top: 1px solid var(--border); padding: 64px 0 40px; margin-top: 96px; }
+.site-footer { border-top: 1px solid var(--border); padding: 48px 0 28px; margin-top: 80px; background: var(--surface-2); }
 .page-home .site-footer { margin-top: 0; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
-.footer-brand p { color: var(--muted); font-size: 0.9rem; margin-top: 14px; max-width: 280px; }
-.footer-col h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-.footer-col a { display: block; text-decoration: none; color: var(--text-2); font-size: 0.92rem; padding: 4px 0; }
-.footer-col a:hover { color: var(--text); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px 40px; align-items: start; }
+.footer-brand p { color: var(--text-2); font-size: 0.95rem; margin-top: 12px; max-width: 280px; }
+.footer-brand img { width: 96px; height: 96px; }
+.footer-col h4 { font-size: 0.95rem; font-weight: 650; color: var(--text); margin-bottom: 10px; }
+.footer-col a { display: block; width: fit-content; text-decoration: none; color: var(--text-2); font-size: 0.95rem; padding: 4px 0; }
+.footer-col a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom {
-    margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+    margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-strong);
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    font-size: 0.82rem; color: var(--muted);
+    font-size: 0.9rem; color: var(--muted);
 }
-.footer-bottom a { text-decoration: none; }
+.footer-bottom a { text-decoration: none; color: var(--text-2); }
 .footer-bottom a:hover { color: var(--text); }
 
 /* Shared section heading pieces */
@@ -256,8 +260,7 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 
 .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
-    box-shadow: var(--shadow);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
 }
 .feature-icon {
     display: block; width: 40px; height: 40px; padding: 9px; margin-bottom: 18px;
@@ -269,7 +272,7 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .support-card {
     display: block; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
     transition: border-color .2s, transform .2s;
 }
 .support-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
@@ -503,7 +506,11 @@ body.page-app {
 @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
     .nav { gap: 18px; }
-    .nav a:not(.nav-cta) { display: none; }
+    .nav a:not(.nav-cta):not(:first-child) { display: none; }
+    .site-header .brand { font-size: 1.02rem; gap: 10px; }
+    .site-header .brand img { width: 42px; height: 42px; }
+    .header-inner { height: 64px; }
+    .footer-grid { gap: 28px 24px; }
     .features-grid, .app-details-grid { grid-template-columns: 1fr; }
     .page-app .hero { padding: 56px 16px 56px; }
     .page-app .app-icon { width: 104px; height: 104px; }
@@ -514,7 +521,7 @@ body.page-app {
     .page-doc .section { padding: 24px 20px; }
     .page-doc .contact-card { padding: 24px; }
     .page-card main { padding: 56px 16px 0; }
-    .site-footer { margin-top: 72px; }
+    .site-footer { margin-top: 56px; padding-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

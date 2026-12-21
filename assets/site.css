@@ -10,53 +10,55 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-    --bg: #fbfaf7;
-    --surface: #ffffff;
-    --surface-2: #f3f1ec;
-    --border: #e7e3da;
-    --border-strong: #d6d0c4;
-    --text: #16181d;
-    --text-2: #4a4f5a;
-    --muted: #7a7f8a;
-    --accent: #1f4ed8;
-    --accent-soft: #e8eefc;
-    --gold: #a8741a;
-    --ok: #1a7f4b;
-    --ok-soft: #e6f4ec;
+    /* Oakland Labs brand: ballpark cream, stadium green, and brass, from the logo. */
+    --bg: #f6f0e2;
+    --surface: #fbf8f0;
+    --surface-2: #efe7d4;
+    --border: #e0d6c0;
+    --border-strong: #cbbe9f;
+    --text: #14201a;
+    --text-2: #45504a;
+    --muted: #5f655d;
+    --accent: #0f5132;
+    --accent-soft: #dfeadf;
+    --gold: #85621f;
+    --ok: #16703f;
+    --ok-soft: #e3eedf;
     --soon: #8a5a00;
-    --soon-soft: #fbf1dc;
+    --soon-soft: #f6e8c8;
     --danger: #b42318;
-    --danger-soft: #fdecea;
-    --btn-bg: #16181d;
-    --btn-text: #ffffff;
-    --header-bg: rgba(251,250,247,0.82);
-    --shadow: 0 1px 2px rgba(20,22,28,0.04), 0 8px 24px -12px rgba(20,22,28,0.12);
+    --danger-soft: #f8e3dc;
+    --btn-bg: #0f3d26;
+    --btn-text: #f6f0e2;
+    --header-bg: rgba(246,240,226,0.86);
+    --shadow: 0 1px 2px rgba(20,32,26,0.05), 0 8px 24px -12px rgba(20,32,26,0.16);
     --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --caps: 'Anton', 'Oswald', 'Arial Narrow', Impact, sans-serif;
     color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #0d0f13;
-        --surface: #14171c;
-        --surface-2: #1b1f26;
-        --border: #262a33;
-        --border-strong: #343945;
-        --text: #eceef2;
-        --text-2: #b4bac5;
-        --muted: #8a909c;
-        --accent: #7aa2ff;
-        --accent-soft: #1a2440;
-        --gold: #e0b45c;
+        --bg: #0d1310;
+        --surface: #141c17;
+        --surface-2: #1b251f;
+        --border: #26322b;
+        --border-strong: #364539;
+        --text: #efe9da;
+        --text-2: #bcc2b8;
+        --muted: #8f968c;
+        --accent: #8fd0a8;
+        --accent-soft: #17291f;
+        --gold: #d9b56a;
         --ok: #4fd08a;
         --ok-soft: #12291d;
         --soon: #f0c060;
         --soon-soft: #2b2311;
         --danger: #ff8a7a;
         --danger-soft: #2d1513;
-        --btn-bg: #eceef2;
-        --btn-text: #0d0f13;
-        --header-bg: rgba(13,15,19,0.8);
+        --btn-bg: #efe9da;
+        --btn-text: #0d1310;
+        --header-bg: rgba(13,19,16,0.82);
         --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
     }
 }
@@ -475,7 +477,7 @@ body.page-app {
 }
 .page-card .tagline, .page-card main > p { color: var(--text-2); font-size: 1.05rem; margin-bottom: 28px; }
 .page-card .code {
-    font-family: var(--serif); font-size: 6rem; line-height: 1; color: var(--gold); margin-bottom: 12px;
+    font-family: var(--caps); font-size: 7rem; line-height: 1; letter-spacing: 0.02em; color: var(--accent); margin-bottom: 16px;
 }
 .page-card .code:not(:first-child), .page-card .username {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.1rem; letter-spacing: 0.08em;

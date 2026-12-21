@@ -18,8 +18,8 @@
     <meta name="twitter:description" content="Privacy Policy for Timepiece Tracker by Oakland Labs LLC. What we collect, why, and how to control or delete your data.">
     <meta name="twitter:image" content="https://oaklandlabs.app/assets/timepiece.png">
     <link rel="icon" type="image/png" href="../../assets/oakland-favicon.png">
-    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f0e2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -55,7 +55,7 @@
                 Oakland Labs
             </a>
             <nav class="nav" aria-label="Main">
-                <a href="/#apps">Apps</a>
+                <a href="/#apps">The Lineup</a>
                 <a href="/#about">About</a>
                 <a href="/#contact" class="nav-cta">Contact</a>
             </nav>
@@ -72,7 +72,7 @@
 
         <div class="content">
             <h2>1. The short version</h2>
-            <p>Timepiece Tracker is a watch-collection tracker. Your collection is yours: we never sell, rent, or trade your personal data, and we never share your collection with advertisers. Using the app requires a free account (email address and username), which you can create with an email and password or by signing in with Apple or Google. On the free tier your watches, photos, sales, and wear history stay on your device. The only collection data we upload is the watches you choose to make public, so other collectors can see them, and the wishlist items you turn alerts on for, so we can search for them. Purchase prices, sale prices, serial numbers, and notes are never shown to other collectors.</p>
+            <p>Timepiece Tracker is a watch-collection tracker. Your collection is yours: we never sell, rent, or trade your personal data, and we never share your collection with advertisers. Using the app requires a free account (email address and username), which you can create with an email and password or by signing in with Apple or Google. On the free tier your watches, photos, sales, and wear history stay on your device. The only collection data we upload is the watches you choose to make public, so other collectors can see them, and the wishlist items we watch for new listings, so we can search for them. Starting with version 2.1, new wishlist items are watched automatically; free accounts watch up to 10. Purchase prices, sale prices, serial numbers, and notes are never shown to other collectors.</p>
 
             <h2>2. What we collect</h2>
             <div class="table-scroll">
@@ -98,7 +98,7 @@
                     <tr>
                         <td>Collection data (watch details, purchase and sale prices, selling fees, service and accuracy records, wear log, wishlist, goals, achievements)</td>
                         <td>The core function of the app</td>
-                        <td>On your device always; in our cloud with Premium cloud sync, for watches you make public, and for wishlist items you turn alerts on for</td>
+                        <td>On your device always; in our cloud with Premium cloud sync, for watches you make public, and for wishlist items we watch for listings</td>
                     </tr>
                     <tr>
                         <td>Watch photos</td>
@@ -161,11 +161,11 @@
                 <li><strong>PostHog</strong> — product analytics.</li>
                 <li><strong>Resend</strong> — sending account, wishlist digest, and support emails.</li>
                 <li><strong>Expo push notification service</strong> — delivering push alerts.</li>
-                <li><strong>eBay</strong> — when you search or view listings from your wishlist, or refresh a watch's market value, the watch's brand, model, reference, and year are sent from our servers to eBay's public API. Nothing that identifies you is included. We participate in the eBay Partner Network, so listing links carry an affiliate tag and we may earn a commission on a resulting purchase at no additional cost to you.</li>
+                <li><strong>eBay</strong> — when you search or view listings from your wishlist, or refresh a watch's market value, the watch's brand, model, reference, and year, or the text you searched for, are sent from our servers to eBay's public API. Nothing that identifies you is included. We cache search results for a few hours without linking them to your account, and count searches per account to apply daily limits. Starting with version 2.1, to mark listings as new or already seen, we record which eBay listings the Wishlist tab has shown you and delete that record after 90 days. We participate in the eBay Partner Network, so listing links carry an affiliate tag and we may earn a commission on a resulting purchase at no additional cost to you.</li>
             </ul>
 
             <h2>4. Cloud sync, profiles, and the Community</h2>
-            <p>Full cloud sync is a <strong>Premium</strong> feature. On the free tier, the only collection data that leaves your device is watches you mark public and wishlist items you turn alerts on for. With Premium, your watches, wishlist, sales, wear log, and photos are stored in our Supabase project so they can appear on your other devices. Rows are protected by row-level security — only your account can read them. You can pause backup or delete your cloud data at any time.</p>
+            <p>Full cloud sync is a <strong>Premium</strong> feature. On the free tier, the only collection data that leaves your device is watches you mark public and wishlist items we watch for listings. With Premium, your watches, wishlist, sales, wear log, and photos are stored in our Supabase project so they can appear on your other devices. Rows are protected by row-level security — only your account can read them. You can pause backup or delete your cloud data at any time.</p>
             <p>Every account has a collector profile (username, display name, avatar, and bio) that other signed-in collectors can see; you can hide it from My Profile. You choose which watches are public with a switch on each watch. Other collectors see a public watch's details and photos, but never its purchase price, sale price, serial number, or notes. When you add, list, or sell a public watch, a post appears in the Community feed (without any price). Group leaderboards are built from counts, not values. If you block someone, neither of you can see the other's profile, watches, or activity.</p>
 
             <h2>5. Advertising and tracking</h2>

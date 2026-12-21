@@ -10,53 +10,57 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-    --bg: #fbfaf7;
-    --surface: #ffffff;
-    --surface-2: #f3f1ec;
-    --border: #e7e3da;
-    --border-strong: #d6d0c4;
-    --text: #16181d;
-    --text-2: #4a4f5a;
-    --muted: #7a7f8a;
-    --accent: #1f4ed8;
-    --accent-soft: #e8eefc;
-    --gold: #a8741a;
-    --ok: #1a7f4b;
-    --ok-soft: #e6f4ec;
+    /* Oakland Labs brand: ballpark cream, stadium green, and brass, from the logo. */
+    --bg: #f6f0e2;
+    --surface: #fbf8f0;
+    --surface-2: #efe7d4;
+    --border: #e0d6c0;
+    --border-strong: #cbbe9f;
+    --text: #14201a;
+    --text-2: #3c4741;
+    --muted: #525950;
+    --accent: #0f5132;
+    --accent-soft: #dfeadf;
+    --gold: #85621f;
+    --ok: #16703f;
+    --ok-soft: #e3eedf;
     --soon: #8a5a00;
-    --soon-soft: #fbf1dc;
+    --soon-soft: #f6e8c8;
     --danger: #b42318;
-    --danger-soft: #fdecea;
-    --btn-bg: #16181d;
-    --btn-text: #ffffff;
-    --header-bg: rgba(251,250,247,0.82);
-    --shadow: 0 1px 2px rgba(20,22,28,0.04), 0 8px 24px -12px rgba(20,22,28,0.12);
+    --danger-soft: #f8e3dc;
+    --btn-bg: #0f3d26;
+    --btn-text: #f6f0e2;
+    --header-bg: rgba(246,240,226,0.86);
+    --shadow: 0 1px 2px rgba(20,32,26,0.05), 0 8px 24px -12px rgba(20,32,26,0.16);
     --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
     --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --caps: 'Anton', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+    --radius: 20px;
+    --radius-sm: 12px;
     color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #0d0f13;
-        --surface: #14171c;
-        --surface-2: #1b1f26;
-        --border: #262a33;
-        --border-strong: #343945;
-        --text: #eceef2;
-        --text-2: #b4bac5;
-        --muted: #8a909c;
-        --accent: #7aa2ff;
-        --accent-soft: #1a2440;
-        --gold: #e0b45c;
+        --bg: #0d1310;
+        --surface: #141c17;
+        --surface-2: #1b251f;
+        --border: #26322b;
+        --border-strong: #364539;
+        --text: #efe9da;
+        --text-2: #c6ccc2;
+        --muted: #a4ab9f;
+        --accent: #8fd0a8;
+        --accent-soft: #17291f;
+        --gold: #d9b56a;
         --ok: #4fd08a;
         --ok-soft: #12291d;
         --soon: #f0c060;
         --soon-soft: #2b2311;
         --danger: #ff8a7a;
         --danger-soft: #2d1513;
-        --btn-bg: #eceef2;
-        --btn-text: #0d0f13;
-        --header-bg: rgba(13,15,19,0.8);
+        --btn-bg: #efe9da;
+        --btn-text: #0d1310;
+        --header-bg: rgba(13,19,16,0.82);
         --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
     }
 }
@@ -85,14 +89,15 @@ a { color: inherit; }
     -webkit-backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid var(--border);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; color: var(--text); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 650; font-size: 1.12rem; letter-spacing: -0.015em; color: var(--text); }
 .brand img { display: block; }
+.site-header .brand img { width: 48px; height: 48px; }
 .footer-brand .brand { width: fit-content; }
 .nav { display: flex; align-items: center; gap: 28px; }
-.nav a { text-decoration: none; font-size: 0.9rem; color: var(--text-2); font-weight: 500; transition: color .15s; }
+.nav a { text-decoration: none; font-size: 0.95rem; color: var(--text-2); font-weight: 500; transition: color .15s; }
 .nav a:hover, .nav a[aria-current] { color: var(--text); }
-.nav .nav-cta { color: var(--btn-text); background: var(--btn-bg); padding: 8px 16px; border-radius: 999px; font-weight: 600; }
+.nav .nav-cta { color: var(--btn-text); background: var(--btn-bg); padding: 9px 18px; border-radius: 999px; font-weight: 600; }
 .nav .nav-cta:hover { color: var(--btn-text); opacity: .88; }
 
 /* ── BUTTONS ── */
@@ -126,19 +131,20 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .store-btn-name, .store-btn .label span { font-size: 1rem; font-weight: 600; }
 
 /* ── FOOTER ── */
-.site-footer { border-top: 1px solid var(--border); padding: 64px 0 40px; margin-top: 96px; }
+.site-footer { border-top: 1px solid var(--border); padding: 48px 0 28px; margin-top: 80px; background: var(--surface-2); }
 .page-home .site-footer { margin-top: 0; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; }
-.footer-brand p { color: var(--muted); font-size: 0.9rem; margin-top: 14px; max-width: 280px; }
-.footer-col h4 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-.footer-col a { display: block; text-decoration: none; color: var(--text-2); font-size: 0.92rem; padding: 4px 0; }
-.footer-col a:hover { color: var(--text); }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px 40px; align-items: start; }
+.footer-brand p { color: var(--text-2); font-size: 0.95rem; margin-top: 12px; max-width: 280px; }
+.footer-brand img { width: 96px; height: 96px; }
+.footer-col h4 { font-size: 0.95rem; font-weight: 650; color: var(--text); margin-bottom: 10px; }
+.footer-col a { display: block; width: fit-content; text-decoration: none; color: var(--text-2); font-size: 0.95rem; padding: 4px 0; }
+.footer-col a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .footer-bottom {
-    margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+    margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border-strong);
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    font-size: 0.82rem; color: var(--muted);
+    font-size: 0.9rem; color: var(--muted);
 }
-.footer-bottom a { text-decoration: none; }
+.footer-bottom a { text-decoration: none; color: var(--text-2); }
 .footer-bottom a:hover { color: var(--text); }
 
 /* Shared section heading pieces */
@@ -254,8 +260,7 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 
 .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px;
-    box-shadow: var(--shadow);
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
 }
 .feature-icon {
     display: block; width: 40px; height: 40px; padding: 9px; margin-bottom: 18px;
@@ -267,12 +272,112 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .support-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .support-card {
     display: block; text-decoration: none;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
     transition: border-color .2s, transform .2s;
 }
 .support-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 .support-card h3 { font-size: 1rem; font-weight: 650; margin-bottom: 6px; }
 .support-card p { font-size: 0.9rem; color: var(--text-2); }
+
+/* ════════════ APP THEMES ════════════
+ * An app landing page can add one of these classes to <body> next to page-app
+ * (e.g. class="page-app app-housepour") to take on that app's own palette and
+ * display face, from the app's theme tokens. They restyle only the page body:
+ * the shared header and footer, and the legal and support pages, stay neutral.
+ * Each page loads its own display font in its Google Fonts link.
+ *
+ *   --hero-tint      the app's ground color, faded into --bg behind the hero
+ *   --display        face for the hero title and section titles
+ *   --display-h1 / --display-title   their weights
+ *   --display-track  letter-spacing for those titles
+ *   --store-bg / --store-text        the App Store and Google Play buttons
+ */
+.page-app {
+    --hero-tint: var(--bg);
+    --display: var(--serif);
+    --display-h1: 400;
+    --display-title: 400;
+    --display-track: -0.02em;
+    --store-bg: var(--btn-bg);
+    --store-text: var(--btn-text);
+}
+body.page-app {
+    background: var(--bg) linear-gradient(to bottom, var(--hero-tint) 0, var(--bg) 760px) no-repeat;
+}
+.page-app .hero h1 { font-family: var(--display); font-weight: var(--display-h1); letter-spacing: var(--display-track); }
+.page-app .section-title { font-family: var(--display); font-weight: var(--display-title); letter-spacing: var(--display-track); }
+.page-app .store-btn { background: var(--store-bg); color: var(--store-text); }
+
+/* Housepour: a cream notebook with oxblood ink (src/ui/theme/notebook.ts). */
+.app-housepour {
+    --hero-tint: #f7f0df;
+    --accent: #932f2a;
+    --accent-soft: #f4e4d9;
+    --gold: #824e43;
+    --store-bg: #292d25;
+    --store-text: #ffffff;
+    --display: 'Fraunces', var(--serif);
+    --display-h1: 600;
+    --display-title: 400;
+    --display-track: -0.015em;
+}
+/* Provenant: aged paper, navy ink and stitch red (src/theme/colors.ts). */
+.app-provenant {
+    --hero-tint: #f4eee2;
+    --accent: #b8322a;
+    --accent-soft: #f6e1dc;
+    --gold: #b8322a;
+    --store-bg: #0f172a;
+    --store-text: #fffaf0;
+    --display: 'Oswald', 'Arial Narrow', sans-serif;
+    --display-h1: 600;
+    --display-title: 500;
+    --display-track: 0;
+}
+/* Timepiece Tracker: ivory paper, bench-felt green and brass (src/theme/colors.ts). */
+.app-timepiece {
+    --hero-tint: #f4efe3;
+    --accent: #2f5d4a;
+    --accent-soft: #dce7e0;
+    --gold: #76593a;
+    --store-bg: #1f3d33;
+    --store-text: #f4efe3;
+    --display: 'Marcellus', var(--serif);
+    --display-h1: 400;
+    --display-title: 400;
+    --display-track: 0;
+}
+@media (prefers-color-scheme: dark) {
+    /* Housepour's own dark notebook (src/ui/theme/appearance.ts). */
+    .app-housepour {
+        --hero-tint: #201f1b;
+        --accent: #f0a29a;
+        --accent-soft: #3b2b29;
+        --gold: #d39c91;
+        --store-bg: #f3eadb;
+        --store-text: #201f1b;
+    }
+    /* Provenant and Timepiece have no dark mode; these come from their hero
+       bands (Provenant's navy, Timepiece's bench mat). */
+    .app-provenant {
+        --hero-tint: #121a2e;
+        --accent: #f08a80;
+        --accent-soft: #2d1513;
+        --gold: #e0b45c;
+        --store-bg: #fffaf0;
+        --store-text: #0f172a;
+    }
+    .app-timepiece {
+        --hero-tint: #13241e;
+        --accent: #c8a070;
+        --accent-soft: #1c3329;
+        --gold: #ddbe8e;
+        --store-bg: #f4efe3;
+        --store-text: #1f3d33;
+    }
+}
+.app-provenant .hero h1 { font-size: clamp(3rem, 7.5vw, 4.6rem); line-height: 1.05; }
+.app-provenant .section-title { line-height: 1.12; }
 
 /* ════════════ DOCUMENT PAGES (legal / support) ════════════ */
 .page-doc main { max-width: 760px; margin: 0 auto; padding: 56px 24px 0; width: 100%; }
@@ -375,7 +480,7 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 }
 .page-card .tagline, .page-card main > p { color: var(--text-2); font-size: 1.05rem; margin-bottom: 28px; }
 .page-card .code {
-    font-family: var(--serif); font-size: 6rem; line-height: 1; color: var(--gold); margin-bottom: 12px;
+    font-family: var(--caps); font-size: 7rem; line-height: 1; letter-spacing: 0.02em; color: var(--accent); margin-bottom: 16px;
 }
 .page-card .code:not(:first-child), .page-card .username {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.1rem; letter-spacing: 0.08em;
@@ -401,7 +506,11 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
     .nav { gap: 18px; }
-    .nav a:not(.nav-cta) { display: none; }
+    .nav a:not(.nav-cta):not(:first-child) { display: none; }
+    .site-header .brand { font-size: 1.02rem; gap: 10px; }
+    .site-header .brand img { width: 42px; height: 42px; }
+    .header-inner { height: 64px; }
+    .footer-grid { gap: 28px 24px; }
     .features-grid, .app-details-grid { grid-template-columns: 1fr; }
     .page-app .hero { padding: 56px 16px 56px; }
     .page-app .app-icon { width: 104px; height: 104px; }
@@ -412,7 +521,7 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
     .page-doc .section { padding: 24px 20px; }
     .page-doc .contact-card { padding: 24px; }
     .page-card main { padding: 56px 16px 0; }
-    .site-footer { margin-top: 72px; }
+    .site-footer { margin-top: 56px; padding-top: 40px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

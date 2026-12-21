@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oakland Labs | Apps for Collectors &amp; Enthusiasts</title>
-    <meta name="description" content="Find Oakland Labs apps for sports cards and memorabilia, watch collections, and home bar inventory. Preview Binderly for trading card collections.">
+    <meta name="description" content="Oakland Labs makes iPhone and Android apps for collectors: Provenant for sports memorabilia, Timepiece Tracker for watches, Housepour for the home bar, and Binderly for trading cards, coming soon.">
     <meta property="og:title" content="Oakland Labs | Apps for Collectors &amp; Enthusiasts">
-    <meta property="og:description" content="Find Oakland Labs apps for sports cards and memorabilia, watch collections, and home bar inventory. Preview Binderly for trading card collections.">
+    <meta property="og:description" content="Oakland Labs makes iPhone and Android apps for collectors: Provenant for sports memorabilia, Timepiece Tracker for watches, Housepour for the home bar, and Binderly for trading cards, coming soon.">
     <meta property="og:type" content="website">
     <link rel="canonical" href="https://oaklandlabs.app/">
     <meta property="og:url" content="https://oaklandlabs.app/">
@@ -15,159 +15,151 @@
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Oakland Labs | Apps for Collectors &amp; Enthusiasts">
-    <meta name="twitter:description" content="Find Oakland Labs apps for sports cards and memorabilia, watch collections, and home bar inventory. Preview Binderly for trading card collections.">
+    <meta name="twitter:description" content="Oakland Labs makes iPhone and Android apps for collectors: Provenant for sports memorabilia, Timepiece Tracker for watches, Housepour for the home bar, and Binderly for trading cards, coming soon.">
     <meta name="twitter:image" content="https://oaklandlabs.app/assets/OaklandLabs.png">
     <link rel="icon" type="image/png" href="assets/oakland-favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#f6f0e2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Anton&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/site.css">
     <style>
-        /* Homepage-only layout; shared tokens, header, footer, and buttons live in assets/site.css. */
+        /* Homepage-only layout; shared tokens, header, footer, and buttons live in assets/site.css.
+           Ballpark-program look: condensed capitals for major headings, readable Inter for body
+           copy, and each app card in its app's own colors with a genuine App Store screenshot. */
+
+        .caps { font-family: var(--caps); font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+        .kicker { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
 
         /* ── HERO ── */
-        .hero { padding: 96px 0 88px; }
-        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: center; }
-        .eyebrow {
-            font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
-            color: var(--gold); margin-bottom: 20px;
-        }
-        .hero h1 {
-            font-family: var(--serif); font-weight: 400;
-            font-size: clamp(2.75rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.02em;
-            margin-bottom: 24px;
-        }
-        .hero h1 em { font-style: italic; color: var(--text-2); }
-        .hero-sub { font-size: 1.15rem; color: var(--text-2); max-width: 520px; margin-bottom: 36px; }
+        .hero { padding: 80px 0 96px; }
+        .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+        .hero h1 { margin-bottom: 28px; line-height: 0.92; }
+        .hero h1 .caps { display: block; font-size: clamp(2.9rem, 7vw, 5.4rem); color: var(--accent); }
+        .hero h1 .caps.alt { color: var(--text); }
+        .hero-sub { font-size: 1.2rem; line-height: 1.6; color: var(--text-2); max-width: 30em; margin-bottom: 36px; }
         .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-        .hero-meta { display: flex; gap: 28px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--border); flex-wrap: wrap; }
-        .hero-meta div { font-size: 0.85rem; color: var(--muted); }
-        .hero-meta strong { display: block; font-size: 1.5rem; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
 
-        .icon-stack { position: relative; height: 380px; }
-        .icon-stack a {
-            position: absolute; display: block; border-radius: 24%;
-            box-shadow: 0 24px 48px -16px rgba(20,22,28,.35), 0 0 0 1px rgba(0,0,0,.06);
-            transition: transform .25s ease;
-            overflow: hidden;
+        /* The app icons together, over faint stadium seating rings. */
+        .icon-stack { position: relative; height: 440px; width: 100%; max-width: 500px; justify-self: center; }
+        .icon-stack::before {
+            content: ''; position: absolute; left: 50%; top: 50%; width: 480px; height: 480px; translate: -50% -50%; border-radius: 50%;
+            background: repeating-radial-gradient(circle, transparent 0 10px, var(--accent) 10px 11px);
+            -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+                    mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+            opacity: .18;
         }
+        .icon-stack a { position: absolute; display: block; border-radius: 24%; overflow: hidden; box-shadow: 0 24px 48px -16px rgba(20,32,26,.4), 0 0 0 1px rgba(0,0,0,.06); }
         .icon-stack img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .icon-stack a:nth-child(1) { width: 190px; height: 190px; left: 8%;  top: 16px;  transform: rotate(-8deg); z-index: 2; }
-        .icon-stack a:nth-child(2) { width: 160px; height: 160px; right: 6%; top: 0;     transform: rotate(7deg);  z-index: 1; }
-        .icon-stack a:nth-child(3) { width: 170px; height: 170px; left: 34%; bottom: 0;  transform: rotate(-2deg); z-index: 3; }
-        .icon-stack a:hover { transform: rotate(0) scale(1.04); z-index: 4; }
+        .icon-stack a:nth-child(1) { width: 212px; height: 212px; left: 4%;  top: 26px; transform: rotate(-8deg); z-index: 2; }
+        .icon-stack a:nth-child(2) { width: 180px; height: 180px; right: 2%; top: 4px;  transform: rotate(7deg);  z-index: 1; }
+        .icon-stack a:nth-child(3) { width: 196px; height: 196px; left: 32%; bottom: 4px; transform: rotate(-2deg); z-index: 3; }
 
         /* ── SECTIONS ── */
-        .section { padding: 96px 0; border-top: 1px solid var(--border); }
-        .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; flex-wrap: wrap; }
-        .section-head h2 {
-            font-family: var(--serif); font-weight: 400;
-            font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.015em;
-        }
-        .section-head p { color: var(--text-2); max-width: 420px; }
+        .section { padding: 88px 0; border-top: 1px solid var(--border); }
+        .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; align-items: end; margin-bottom: 48px; }
+        .section-head h2, .about-text h2 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; }
+        .section-head .kicker { margin-bottom: 12px; }
+        .section-head > p { color: var(--text-2); font-size: 1.08rem; max-width: 30em; }
 
-        /* ── APP GRID ── */
-        .apps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        .app {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-            padding: 32px; display: flex; flex-direction: column;
-            box-shadow: var(--shadow); transition: border-color .2s, transform .2s;
+        /* ── THE LINEUP ── */
+        .lineup { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; list-style: none; }
+        .card {
+            display: flex; flex-direction: column; overflow: hidden;
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
         }
-        .app:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-        .app-top { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
-        .app-icon { width: 72px; height: 72px; border-radius: 22%; flex-shrink: 0; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
-        .app-title h3 { font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; }
-        .app-title .cat { font-size: 0.85rem; color: var(--muted); }
-        .status {
-            display: inline-flex; align-items: center; gap: 6px; margin-left: auto; align-self: flex-start;
-            font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
-            color: var(--ok); background: var(--ok-soft);
+        /* One shared neutral band for every app; the logo carries each app's color. */
+        .card-head { background: var(--surface-2); color: var(--text); border-bottom: 1px solid var(--border); }
+        /* The app's logo is each card's main image, over the app's own color. */
+        .card-art { display: flex; justify-content: center; align-items: center; padding: 40px 28px 28px; }
+        .card-art img { width: 152px; height: 152px; border-radius: 22%; box-shadow: 0 16px 32px -14px rgba(20,32,26,.45), 0 0 0 1px var(--border-strong); }
+        .card-title { padding: 0 28px 28px; text-align: center; }
+        .card-title h3 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: 2.1rem; line-height: 1; letter-spacing: .01em; }
+        .card-title .cat { display: block; margin-top: 8px; font-size: 1rem; color: var(--text-2); }
+        .card-head { position: relative; }
+        .card-head .soon {
+            position: absolute; top: 18px; right: 18px; font-size: 0.8rem; font-weight: 700; letter-spacing: .04em;
+            padding: 4px 12px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-text);
         }
-        .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-        .status.soon { color: var(--soon); background: var(--soon-soft); }
-        .app > p { color: var(--text-2); font-size: 0.97rem; margin-bottom: 18px; }
-        .app ul { list-style: none; margin-bottom: 28px; display: grid; gap: 8px; }
-        .app li { font-size: 0.9rem; color: var(--text-2); padding-left: 22px; position: relative; }
-        .app li::before {
-            content: ''; position: absolute; left: 2px; top: 0.5em; width: 10px; height: 6px;
-            border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg);
-        }
-        .app-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .stores { display: flex; gap: 8px; flex-wrap: wrap; }
-        .store {
-            display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-            background: var(--btn-bg); color: var(--btn-text);
-            padding: 7px 14px 7px 12px; border-radius: 10px; line-height: 1.1;
-            min-width: 148px; height: 44px;
-            transition: opacity .15s;
-        }
-        .store:hover { opacity: .85; }
-        .store svg { flex-shrink: 0; }
-        .store small { display: block; font-size: 0.6rem; letter-spacing: 0.04em; text-transform: uppercase; opacity: .75; }
-        .store b { font-size: 0.9rem; font-weight: 600; }
-        .store.disabled { background: var(--surface-2); color: var(--muted); cursor: default; }
-        .store.disabled:hover { opacity: 1; }
-        .more { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
-        .more:hover { text-decoration: underline; }
-        .app > p.fine { font-size: 0.78rem; color: var(--muted); margin: -12px 0 24px; line-height: 1.5; }
 
-        /* ── PRINCIPLES ── */
-        .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-        .principle .num { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); margin-bottom: 14px; }
-        .principle h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 10px; }
-        .principle p { color: var(--text-2); font-size: 0.95rem; }
+        .card-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
+        .card-body > p { color: var(--text-2); font-size: 1.02rem; margin-bottom: 14px; }
+        .card-body ul { list-style: none; display: grid; gap: 8px; margin-bottom: 22px; }
+        .card-body li { color: var(--text-2); padding-left: 20px; position: relative; }
+        .card-body li::before { content: ''; position: absolute; left: 0; top: .78em; width: 10px; height: 2px; background: var(--gold); }
+        .card-body .fine { font-size: 0.86rem; color: var(--muted); line-height: 1.55; margin: -6px 0 22px; }
+        .card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+        .badges { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; min-height: 44px; }
+        .badges a { display: block; border-radius: 8px; }
+        .badges img { display: block; height: 44px; width: auto; }
+        .badges .launch { color: var(--text-2); font-weight: 600; }
+        .more { font-weight: 600; color: var(--accent); text-decoration: none; }
+        .more::after { content: ' →'; }
+        .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+        /* binderly.png has a transparent margin (its art spans ~91% of the file), so scale it
+           up to match the other logos' visible size. */
+        .card.binderly .card-art img { border-radius: 0; box-shadow: none; transform: scale(1.1); filter: drop-shadow(0 12px 14px rgba(20,32,26,.28)); }
+
+        /* ── HOW WE BUILD ── */
+        .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; }
+        .rule { border-top: 3px solid var(--accent); padding-top: 22px; }
+        .rule h3 { font-size: 1.25rem; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 8px; }
+        .rule p { color: var(--text-2); font-size: 1.02rem; }
 
         /* ── ABOUT / CONTACT ── */
-        .about-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: start; }
-        .about-text p { color: var(--text-2); font-size: 1.05rem; line-height: 1.75; margin-bottom: 18px; }
-        .about-text a { color: var(--text); text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
-        .about-text a:hover { text-decoration-color: var(--text); }
-        .contact-card {
-            background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-            padding: 32px; box-shadow: var(--shadow);
-        }
-        .contact-card h3 { font-family: var(--serif); font-weight: 400; font-size: 1.8rem; margin-bottom: 6px; }
-        .contact-card > p { color: var(--text-2); font-size: 0.95rem; margin-bottom: 24px; }
+        .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 64px; align-items: start; }
+        .about-text h2 { margin-bottom: 24px; }
+        .about-text p { color: var(--text-2); font-size: 1.1rem; line-height: 1.75; margin-bottom: 16px; max-width: 34em; }
+        .about-text p:last-child { margin-bottom: 0; }
+        .contact-card { background: #0f3d26; color: #f6f0e2; border-radius: var(--radius); padding: 32px; }
+        .contact-card h3 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: 2.2rem; line-height: 1; margin-bottom: 10px; }
+        .contact-card > p { color: rgba(246,240,226,.82); font-size: 1.02rem; margin-bottom: 20px; }
         .contact-row {
-            display: flex; align-items: center; gap: 14px; padding: 14px 0;
-            border-top: 1px solid var(--border); text-decoration: none;
+            display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(246,240,226,.18);
+            color: inherit; font-size: 1.08rem; font-weight: 600; text-decoration: none;
         }
-        .contact-row svg { color: var(--muted); flex-shrink: 0; }
-        .contact-row small { display: block; font-size: 0.75rem; color: var(--muted); }
-        .contact-row span { font-weight: 500; }
-        .contact-row:hover span { color: var(--accent); }
+        .contact-row svg { color: #e3c17a; flex-shrink: 0; }
+        .contact-row:hover span { text-decoration: underline; text-underline-offset: 3px; }
+        .contact-card :focus-visible { outline-color: #e3c17a; }
+        @media (prefers-color-scheme: dark) { .contact-card { background: #13281c; border: 1px solid var(--border); } }
 
-        /* ── RESPONSIVE ── */
-        @media (max-width: 900px) {
-            .hero-grid { grid-template-columns: 1fr; gap: 48px; }
-            .icon-stack { height: 300px; max-width: 440px; width: 100%; margin: 0 auto; }
-            .icon-stack a:nth-child(1) { width: 150px; height: 150px; }
-            .icon-stack a:nth-child(2) { width: 128px; height: 128px; }
-            .icon-stack a:nth-child(3) { width: 136px; height: 136px; }
-            .apps { grid-template-columns: 1fr; }
-            .principles { grid-template-columns: 1fr; gap: 32px; }
+        /* ── TABLET ── */
+        @media (max-width: 960px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+            .icon-stack { height: 340px; max-width: 420px; }
+            .icon-stack::before { width: 380px; height: 380px; }
+            .icon-stack a:nth-child(1) { width: 164px; height: 164px; }
+            .icon-stack a:nth-child(2) { width: 140px; height: 140px; }
+            .icon-stack a:nth-child(3) { width: 152px; height: 152px; }
+            .section-head { grid-template-columns: 1fr; }
+            .rules { grid-template-columns: 1fr; gap: 28px; }
             .about-grid { grid-template-columns: 1fr; gap: 40px; }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
-            .footer-brand { grid-column: 1 / -1; }
         }
+        @media (max-width: 700px) { .lineup { grid-template-columns: 1fr; } }
+
+        /* ── PHONE: icons lead as a compact row above the headline ── */
         @media (max-width: 640px) {
-            .wrap { padding: 0 16px; }
-            .nav a:not(.nav-cta) { display: none; }
-            .hero { padding: 56px 0 64px; }
-            .section { padding: 72px 0; }
-            .app { padding: 24px; }
-            .app-top { flex-wrap: wrap; }
-            .status { margin-left: 0; }
-            .hero-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 20px; }
-            .hero-meta strong { font-size: 1.1rem; }
-            .icon-stack { display: none; }
-            .hero h1 { font-size: 2.6rem; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            * { transition: none !important; }
+            .hero { padding: 36px 0 64px; }
+            .hero-grid { gap: 28px; }
+            .icon-stack { order: -1; height: auto; max-width: none; justify-self: start; display: flex; padding: 6px 0 4px 4px; }
+            .icon-stack::before { display: none; }
+            .icon-stack a, .icon-stack a:nth-child(n) { position: relative; inset: auto; width: 76px; height: 76px; margin-right: -10px; }
+            .icon-stack a:nth-child(1) { transform: rotate(-6deg); }
+            .icon-stack a:nth-child(2) { transform: rotate(5deg) translateY(-4px); }
+            .icon-stack a:nth-child(3) { transform: rotate(-2deg); }
+            .hero h1 { margin-bottom: 20px; }
+            .hero-sub { font-size: 1.1rem; margin-bottom: 28px; }
+            .hero-actions .btn { flex: 1; }
+            .section { padding: 64px 0; }
+            .section-head { margin-bottom: 32px; }
+            .card-art { padding: 32px 20px 22px; }
+            .card-art img { width: 120px; height: 120px; }
+            .card-title { padding: 0 20px 24px; }
+            .card-title h3 { font-size: 1.85rem; }
+            .card-body { padding: 20px 20px 24px; }
+            .contact-card { padding: 26px; }
         }
     </style>
     <script type="application/ld+json">
@@ -182,14 +174,12 @@
           "url": "https://oaklandlabs.app/",
           "logo": "https://oaklandlabs.app/assets/OaklandLabs.png",
           "email": "support@oaklandlabs.app",
-          "telephone": "+1-509-381-3920",
           "description": "Independent US mobile software company building iOS and Android apps for collectors and enthusiasts.",
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer support",
             "email": "support@oaklandlabs.app",
-            "telephone": "+1-509-381-3920",
-            "availableLanguage": "English"
+              "availableLanguage": "English"
           },
           "sameAs": [
             "https://www.linkedin.com/company/oaklandlabs/"
@@ -210,7 +200,7 @@
           "@id": "https://oaklandlabs.app/#webpage",
           "url": "https://oaklandlabs.app/",
           "name": "Oakland Labs | Apps for Collectors & Enthusiasts",
-          "description": "Find Oakland Labs apps for sports cards and memorabilia, watch collections, and home bar inventory. Preview Binderly for trading card collections.",
+          "description": "Oakland Labs makes iPhone and Android apps for collectors: Provenant for sports memorabilia, Timepiece Tracker for watches, Housepour for the home bar, and Binderly for trading cards, coming soon.",
           "inLanguage": "en-US",
           "isPartOf": {
             "@id": "https://oaklandlabs.app/#website"
@@ -379,8 +369,8 @@
                 Oakland Labs
             </a>
             <nav class="nav" aria-label="Main">
-                <a href="#apps">Apps</a>
-                <a href="#approach">Approach</a>
+                <a href="#apps">The Lineup</a>
+                <a href="#approach">House rules</a>
                 <a href="#about">About</a>
                 <a href="#contact" class="nav-cta">Contact</a>
             </nav>
@@ -391,17 +381,11 @@
         <section class="hero">
             <div class="wrap hero-grid">
                 <div>
-                    <p class="eyebrow">Independent app studio</p>
-                    <h1>Apps for people who take what they collect <em>seriously.</em></h1>
-                    <p class="hero-sub">Oakland Labs builds focused iOS and Android apps for collectors and enthusiasts: memorabilia, watches, home bars, and trading cards.</p>
+                    <h1><span class="caps">Apps for</span><span class="caps">people who</span><span class="caps alt">keep things.</span></h1>
+                    <p class="hero-sub">From signed baseballs and vintage watches to home bars and trading cards, we build dedicated apps for the things people love to collect.</p>
                     <div class="hero-actions">
-                        <a href="#apps" class="btn btn-primary">Explore our apps</a>
-                        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-                    </div>
-                    <div class="hero-meta">
-                        <div><strong>3</strong>apps on the App Store</div>
-                        <div><strong>iOS &amp; Android</strong>native experiences</div>
-                        <div><strong>Free</strong>to start, every app</div>
+                        <a href="#apps" class="btn btn-primary">See the lineup</a>
+                        <a href="#about" class="btn btn-ghost">About us</a>
                     </div>
                 </div>
                 <div class="icon-stack" aria-hidden="true">
@@ -412,184 +396,156 @@
             </div>
         </section>
 
-        <section id="apps" class="section">
+        <section id="apps" class="section" aria-labelledby="lineup-title">
             <div class="wrap">
                 <div class="section-head">
-                    <h2>Our apps</h2>
-                    <p>Provenant, Timepiece Tracker, and Housepour are free to download on iOS and Android. Binderly is coming soon.</p>
+                    <h2 id="lineup-title">The Lineup</h2>
+                    <p>Every hobby deserves an app that understands it. Explore our collection of purpose-built apps for collectors and enthusiasts.</p>
                 </div>
 
-                <div class="apps">
-                    <article id="provenant" class="app">
-                        <div class="app-top">
-                            <img src="assets/provenant-logo.png" alt="Provenant app icon" class="app-icon" width="72" height="72">
-                            <div class="app-title">
+                <ul class="lineup">
+                    <li id="provenant" class="card provenant">
+                        <div class="card-head">
+                            <div class="card-art"><img src="assets/provenant-logo.png" alt="" width="152" height="152"></div>
+                            <div class="card-title">
                                 <h3>Provenant</h3>
-                                <span class="cat">Sports memorabilia &amp; autographs</span>
+                                <span class="cat">Sports cards, autographs &amp; memorabilia</span>
                             </div>
-                            <span class="status">Available</span>
                         </div>
-                        <p>Keep an inventory of sports cards, signed items, and memorabilia, with unlimited items on the free plan.</p>
-                        <ul>
-                            <li>Catalog items with photos, grades, and purchase details</li>
-                            <li>Store COAs and PSA/BGS authentication records</li>
-                            <li>Track provenance and portfolio value over time</li>
-                        </ul>
-                        <div class="app-foot">
-                            <div class="stores">
-                                <a href="https://apps.apple.com/us/app/provenant/id6766748210" target="_blank" rel="noopener" class="store" aria-label="Download Provenant on the App Store">
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3.02-.83.96-2.19 1.7-3.32 1.61-.13-1.1.43-2.27 1.08-3.01.74-.84 2.06-1.5 3.18-1.62.07.33.19.66.19 1zM20.7 17.4c-.5 1.13-.74 1.64-1.39 2.64-.9 1.4-2.17 3.14-3.74 3.15-1.4.02-1.76-.91-3.65-.9-1.9.01-2.3.92-3.7.9-1.57-.01-2.77-1.58-3.67-2.97C2.04 16.4 1.78 12 3.32 9.65c1.06-1.62 2.73-2.57 4.3-2.57 1.6 0 2.6.91 3.93.91 1.28 0 2.06-.91 3.91-.91 1.4 0 2.88.76 3.94 2.07-3.46 1.9-2.9 6.84.3 8.25z"/></svg>
-                                    <span><small>Download on the</small><b>App Store</b></span>
-                                </a>
-                                <a href="https://play.google.com/store/apps/details?id=com.provenant.app" target="_blank" rel="noopener" class="store" aria-label="Get Provenant on Google Play">
-                                    <svg width="18" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M3.6 2.3 13 11.7 15.6 9 4.9 1.6a1.8 1.8 0 0 0-1.3.7z"/><path fill="#4285F4" d="M3.1 2.9A1.8 1.8 0 0 0 3 3.6v16.8c0 .25.05.48.13.69L12.6 12 3.1 2.9z"/><path fill="#FBBC04" d="m16.9 9.9-2.5 2.1 2.5 2.1 3.3-1.9c.8-.45.8-1.6 0-2.05L16.9 9.9z"/><path fill="#34A853" d="M3.6 21.7c.36.3.86.36 1.3.1L15.6 15 13 12.3 3.6 21.7z"/></svg>
-                                    <span><small>Get it on</small><b>Google Play</b></span>
-                                </a>
+                        <div class="card-body">
+                            <p>An inventory for cards, signed balls, jerseys, and ticket stubs, with no item limit on the free plan.</p>
+                            <ul>
+                                <li>Grades, certificates, and photos on every item</li>
+                                <li>700+ set checklists that fill in as you add cards</li>
+                                <li>eBay market values and daily wishlist alerts</li>
+                            </ul>
+                            <div class="card-foot">
+                                <div class="badges">
+                                    <a href="https://apps.apple.com/us/app/provenant/id6766748210" target="_blank" rel="noopener"><img src="assets/badges/app-store.svg" alt="Download Provenant on the App Store" width="132" height="44"></a>
+                                    <a href="https://play.google.com/store/apps/details?id=com.provenant.app" target="_blank" rel="noopener"><img src="assets/badges/google-play.png" alt="Get Provenant on Google Play" width="148" height="44"></a>
+                                </div>
+                                <a href="provenant/about/" class="more">Explore Provenant</a>
                             </div>
-                            <a href="provenant/about/" class="more">Explore Provenant</a>
                         </div>
-                    </article>
+                    </li>
 
-                    <article id="timepiece" class="app">
-                        <div class="app-top">
-                            <img src="assets/timepiece.png" alt="Timepiece Tracker app icon" class="app-icon" width="72" height="72">
-                            <div class="app-title">
+                    <li id="timepiece" class="card timepiece">
+                        <div class="card-head">
+                            <div class="card-art"><img src="assets/timepiece.png" alt="" width="152" height="152"></div>
+                            <div class="card-title">
                                 <h3>Timepiece Tracker</h3>
                                 <span class="cat">Watch collections</span>
                             </div>
-                            <span class="status">Available</span>
                         </div>
-                        <p>Catalog watches and straps, keep a wear calendar, and track mechanical watch accuracy.</p>
-                        <ul>
-                            <li>Specs, photos, and value for every watch</li>
-                            <li>Service reminders, accuracy tracking, and cost-per-wear</li>
-                            <li>Daily eBay alerts for the grails on your wishlist</li>
-                        </ul>
-                        <div class="app-foot">
-                            <div class="stores">
-                                <a href="https://apps.apple.com/us/app/timepiece-tracker/id6792404644" target="_blank" rel="noopener" class="store" aria-label="Download Timepiece Tracker on the App Store">
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3.02-.83.96-2.19 1.7-3.32 1.61-.13-1.1.43-2.27 1.08-3.01.74-.84 2.06-1.5 3.18-1.62.07.33.19.66.19 1zM20.7 17.4c-.5 1.13-.74 1.64-1.39 2.64-.9 1.4-2.17 3.14-3.74 3.15-1.4.02-1.76-.91-3.65-.9-1.9.01-2.3.92-3.7.9-1.57-.01-2.77-1.58-3.67-2.97C2.04 16.4 1.78 12 3.32 9.65c1.06-1.62 2.73-2.57 4.3-2.57 1.6 0 2.6.91 3.93.91 1.28 0 2.06-.91 3.91-.91 1.4 0 2.88.76 3.94 2.07-3.46 1.9-2.9 6.84.3 8.25z"/></svg>
-                                    <span><small>Download on the</small><b>App Store</b></span>
-                                </a>
-                                <a href="https://play.google.com/store/apps/details?id=com.oaklandlabs.timepiece" target="_blank" rel="noopener" class="store" aria-label="Get Timepiece Tracker on Google Play">
-                                    <svg width="18" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M3.6 2.3 13 11.7 15.6 9 4.9 1.6a1.8 1.8 0 0 0-1.3.7z"/><path fill="#4285F4" d="M3.1 2.9A1.8 1.8 0 0 0 3 3.6v16.8c0 .25.05.48.13.69L12.6 12 3.1 2.9z"/><path fill="#FBBC04" d="m16.9 9.9-2.5 2.1 2.5 2.1 3.3-1.9c.8-.45.8-1.6 0-2.05L16.9 9.9z"/><path fill="#34A853" d="M3.6 21.7c.36.3.86.36 1.3.1L15.6 15 13 12.3 3.6 21.7z"/></svg>
-                                    <span><small>Get it on</small><b>Google Play</b></span>
-                                </a>
+                        <div class="card-body">
+                            <p>Every watch you own, what you wear, and how well each one keeps time.</p>
+                            <ul>
+                                <li>Specs, photos, service history, and value</li>
+                                <li>A wear log, cost per wear, and timing accuracy</li>
+                                <li>Daily eBay alerts for the watches on your wishlist</li>
+                            </ul>
+                            <div class="card-foot">
+                                <div class="badges">
+                                    <a href="https://apps.apple.com/us/app/timepiece-tracker/id6792404644" target="_blank" rel="noopener"><img src="assets/badges/app-store.svg" alt="Download Timepiece Tracker on the App Store" width="132" height="44"></a>
+                                    <a href="https://play.google.com/store/apps/details?id=com.oaklandlabs.timepiece" target="_blank" rel="noopener"><img src="assets/badges/google-play.png" alt="Get Timepiece Tracker on Google Play" width="148" height="44"></a>
+                                </div>
+                                <a href="timepiece/" class="more">Explore Timepiece Tracker</a>
                             </div>
-                            <a href="timepiece/" class="more">Explore Timepiece Tracker</a>
                         </div>
-                    </article>
+                    </li>
 
-                    <article id="housepour" class="app">
-                        <div class="app-top">
-                            <img src="assets/housepour.png" alt="Housepour app icon" class="app-icon" width="72" height="72">
-                            <div class="app-title">
+                    <li id="housepour" class="card housepour">
+                        <div class="card-head">
+                            <div class="card-art"><img src="assets/housepour.png" alt="" width="152" height="152"></div>
+                            <div class="card-title">
                                 <h3>Housepour</h3>
                                 <span class="cat">Home bar &amp; cocktails</span>
                             </div>
-                            <span class="status">Available</span>
                         </div>
-                        <p>Match more than 1,000 cocktail recipes to the bottles you already have, without an account.</p>
-                        <ul>
-                            <li>Track bottles with a drag-to-set fill level</li>
-                            <li>See which cocktails you can make tonight</li>
-                            <li>Find the one bottle that unlocks the most new drinks</li>
-                        </ul>
-                        <p class="fine">For adults of legal drinking age. Please drink responsibly.</p>
-                        <div class="app-foot">
-                            <div class="stores">
-                                <a href="https://apps.apple.com/us/app/housepour-home-bar-tracker/id6815329687" target="_blank" rel="noopener" class="store" aria-label="Download Housepour on the App Store">
-                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.13 3.02-.83.96-2.19 1.7-3.32 1.61-.13-1.1.43-2.27 1.08-3.01.74-.84 2.06-1.5 3.18-1.62.07.33.19.66.19 1zM20.7 17.4c-.5 1.13-.74 1.64-1.39 2.64-.9 1.4-2.17 3.14-3.74 3.15-1.4.02-1.76-.91-3.65-.9-1.9.01-2.3.92-3.7.9-1.57-.01-2.77-1.58-3.67-2.97C2.04 16.4 1.78 12 3.32 9.65c1.06-1.62 2.73-2.57 4.3-2.57 1.6 0 2.6.91 3.93.91 1.28 0 2.06-.91 3.91-.91 1.4 0 2.88.76 3.94 2.07-3.46 1.9-2.9 6.84.3 8.25z"/></svg>
-                                    <span><small>Download on the</small><b>App Store</b></span>
-                                </a>
-                                <a href="https://play.google.com/store/apps/details?id=com.oaklandlabs.housepour" target="_blank" rel="noopener" class="store" aria-label="Get Housepour on Google Play">
-                                    <svg width="18" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M3.6 2.3 13 11.7 15.6 9 4.9 1.6a1.8 1.8 0 0 0-1.3.7z"/><path fill="#4285F4" d="M3.1 2.9A1.8 1.8 0 0 0 3 3.6v16.8c0 .25.05.48.13.69L12.6 12 3.1 2.9z"/><path fill="#FBBC04" d="m16.9 9.9-2.5 2.1 2.5 2.1 3.3-1.9c.8-.45.8-1.6 0-2.05L16.9 9.9z"/><path fill="#34A853" d="M3.6 21.7c.36.3.86.36 1.3.1L15.6 15 13 12.3 3.6 21.7z"/></svg>
-                                    <span><small>Get it on</small><b>Google Play</b></span>
-                                </a>
+                        <div class="card-body">
+                            <p>Tell it what’s on your shelf and it shows you what you can pour tonight. No account needed.</p>
+                            <ul>
+                                <li>More than 1,000 recipes matched to your bottles</li>
+                                <li>The one bottle that unlocks the most new drinks</li>
+                                <li>Party planning and a shared shopping list</li>
+                            </ul>
+                            <p class="fine">For adults of legal drinking age. Please drink responsibly.</p>
+                            <div class="card-foot">
+                                <div class="badges">
+                                    <a href="https://apps.apple.com/us/app/housepour-home-bar-tracker/id6815329687" target="_blank" rel="noopener"><img src="assets/badges/app-store.svg" alt="Download Housepour on the App Store" width="132" height="44"></a>
+                                    <a href="https://play.google.com/store/apps/details?id=com.oaklandlabs.housepour" target="_blank" rel="noopener"><img src="assets/badges/google-play.png" alt="Get Housepour on Google Play" width="148" height="44"></a>
+                                </div>
+                                <a href="housepour/" class="more">Explore Housepour</a>
                             </div>
-                            <a href="housepour/" class="more">Explore Housepour</a>
                         </div>
-                    </article>
+                    </li>
 
-                    <article id="binderly" class="app">
-                        <div class="app-top">
-                            <img src="assets/binderly.png" alt="Binderly app icon" class="app-icon binderly-icon" width="72" height="72">
-                            <div class="app-title">
+                    <li id="binderly" class="card binderly">
+                        <div class="card-head">
+                            <div class="card-art"><img src="assets/binderly.png" alt="" width="152" height="152"></div>
+                            <div class="card-title">
                                 <h3>Binderly</h3>
                                 <span class="cat">Trading card collections</span>
                             </div>
-                            <span class="status soon">Coming soon</span>
+                            <span class="soon">Coming Soon</span>
                         </div>
-                        <p>An upcoming trading card tracker for singles and sealed products across multiple games.</p>
-                        <ul>
-                            <li>Scan cards to add them in seconds</li>
-                            <li>Know what your collection is worth</li>
-                            <li>Deck legality checks, grading ROI advice, and eBay deal alerts</li>
-                        </ul>
-                        <p class="fine">For Pokémon, Magic: The Gathering, Disney Lorcana, Yu-Gi-Oh! and One Piece cards. Not affiliated with or endorsed by Nintendo, The Pokémon Company, Wizards of the Coast, Disney, Ravensburger, Konami or Bandai.</p>
-                        <div class="app-foot">
-                            <div class="stores">
-                                <span class="store disabled" aria-label="Coming soon to iOS and Android">
-                                    <span><small>Launching on</small><b>iOS &amp; Android</b></span>
-                                </span>
+                        <div class="card-body">
+                            <p>Singles and sealed product across Pokémon, Magic, Lorcana, Yu-Gi-Oh!, and One Piece, in one binder.</p>
+                            <ul>
+                                <li>Scan a card to add it</li>
+                                <li>Prices for singles and sealed product</li>
+                                <li>Deck checks, grading advice, and eBay deal alerts</li>
+                            </ul>
+                            <p class="fine">Not affiliated with or endorsed by Nintendo, The Pokémon Company, Wizards of the Coast, Disney, Ravensburger, Konami, or Bandai.</p>
+                            <div class="card-foot">
+                                <div class="badges"><span class="launch">Coming to iPhone and Android</span></div>
+                                <a href="binderly/" class="more">Explore Binderly</a>
                             </div>
-                            <a href="binderly/" class="more">Preview Binderly</a>
                         </div>
-                    </article>
-                </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <section id="approach" class="section">
+        <section id="approach" class="section" aria-labelledby="rules-title">
             <div class="wrap">
                 <div class="section-head">
-                    <h2>How we build</h2>
-                    <p>Small, focused products that do one thing exceptionally well.</p>
-                </div>
-                <div class="principles">
-                    <div class="principle">
-                        <p class="num">01</p>
-                        <h3>Made for enthusiasts</h3>
-                        <p>Every app is designed around how real collectors think, from provenance and grading to service intervals and fill levels.</p>
-                    </div>
-                    <div class="principle">
-                        <p class="num">02</p>
-                        <h3>Private by default</h3>
-                        <p>Your collection is yours. We never sell it or share it with advertisers, and you can delete it at any time.</p>
-                    </div>
-                    <div class="principle">
-                        <p class="num">03</p>
-                        <h3>Free to start</h3>
-                        <p>Our released apps are free to download. Provenant and Timepiece Tracker have optional subscriptions. Housepour Pro is a one-time purchase.</p>
+                    <div>
+                        <p class="kicker">House rules</p>
+                        <h2 id="rules-title">How We Build</h2>
                     </div>
                 </div>
+                <ul class="rules">
+                    <li class="rule">
+                        <h3>Built for the hobby.</h3>
+                        <p>Every app is designed around the details that matter to its community.</p>
+                    </li>
+                    <li class="rule">
+                        <h3>Your collection is yours.</h3>
+                        <p>Your data belongs to you. Export it or delete it whenever you want.</p>
+                    </li>
+                    <li class="rule">
+                        <h3>Free to get started.</h3>
+                        <p>Explore every released app for free, with optional upgrades for more functionality.</p>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <section id="about" class="section">
+        <section id="about" class="section" aria-labelledby="about-title">
             <div class="wrap about-grid">
                 <div class="about-text">
-                    <div class="section-head" style="margin-bottom:28px">
-                        <h2>About Oakland Labs</h2>
-                    </div>
-                    <p>Oakland Labs LLC is an independent mobile software company based in the United States, founded to build precise, well-crafted apps for enthusiast communities.</p>
-                    <p>Our first product, <a href="provenant/about/">Provenant</a>, is purpose-built for sports memorabilia and autograph collectors. <a href="timepiece/">Timepiece Tracker</a> for watch collectors and <a href="housepour/">Housepour</a> for home bartenders are available on the App Store and Google Play. <a href="binderly/">Binderly - Card Collection</a>, a tracker for trading card collections across multiple games, is coming soon.</p>
-                    <p>We design native iOS and Android experiences that respect user privacy and put data ownership first.</p>
+                    <h2 id="about-title">A Small Studio</h2>
+                    <p>Oakland Labs is an independent software studio. We build thoughtfully designed apps for collectors and enthusiasts, inspired by the hobbies we love ourselves.</p>
+                    <p>Rather than building one app that tries to do everything, we build dedicated experiences that understand what makes each collection special.</p>
+                    <p>The name, and the ballpark in our logo, are a nod to Oakland and the Coliseum, and to the ticket stubs and scorecards where so many collections begin.</p>
                 </div>
                 <div id="contact" class="contact-card">
-                    <h3>Get in touch</h3>
-                    <p>Questions, feedback, or partnership ideas. We read every message.</p>
+                    <h3>Talk to Us</h3>
+                    <p>Questions, bug reports, feature ideas, or partnerships. Email us any time.</p>
                     <a href="mailto:support@oaklandlabs.app" class="contact-row">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <div><small>Email</small><span>support@oaklandlabs.app</span></div>
-                    </a>
-                    <a href="tel:+15093813920" class="contact-row">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.67 9.81 19.79 19.79 0 01.61 1.18 2 2 0 012.6 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.95-.95a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.5v2.42z"/></svg>
-                        <div><small>Phone</small><span>(509) 381-3920</span></div>
-                    </a>
-                    <a href="https://www.linkedin.com/company/oaklandlabs/" target="_blank" rel="noopener" class="contact-row">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                        <div><small>LinkedIn</small><span>Oakland Labs</span></div>
+                        <span>support@oaklandlabs.app</span>
                     </a>
                 </div>
             </div>

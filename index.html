@@ -98,7 +98,9 @@
         .more::after { content: ' →'; }
         .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-        .card.binderly .card-art img { border-radius: 0; box-shadow: none; }
+        /* binderly.png has a transparent margin (its art spans ~91% of the file), so scale it
+           up to match the other logos' visible size. */
+        .card.binderly .card-art img { border-radius: 0; box-shadow: none; transform: scale(1.1); filter: drop-shadow(0 12px 14px rgba(20,32,26,.28)); }
 
         /* ── HOW WE BUILD ── */
         .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; }

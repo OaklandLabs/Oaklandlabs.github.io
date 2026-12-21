@@ -52,10 +52,8 @@ page of the same type. The palette comes from the Oakland Labs logo: ballpark cr
 green, and brass, with a green-black dark mode. Fonts are Inter (text) and Instrument Serif
 (headings); the homepage and 404 also load Anton for condensed capitals that echo the wordmark
 (`--caps`). The homepage borrows lightly from a ballpark program: "The Lineup" of app cards, each
-in its app's own colors with a cropped App Store screenshot (`--peek` on the card sets how far
-down the image the crop starts), and "house rules". Store links use Apple's and Google's official
-badges in `assets/badges/`. To add a screenshot to a card without one (Binderly), swap its
-`.card-peek.icon` block for a `.card-peek` image like the others. Keep new copy plain and
+in its app's own colors with the app's logo as its main image, and "house rules". Store links
+use Apple's and Google's official badges in `assets/badges/`. Keep new copy plain and
 specific, and keep every claim true to the apps' privacy policies.
 
 Released app landing pages also carry an app theme class next to `page-app`: `app-housepour`,

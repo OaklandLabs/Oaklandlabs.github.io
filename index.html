@@ -66,29 +66,22 @@
         /* ── THE LINEUP ── */
         .lineup { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; list-style: none; }
         .card {
-            --band: #0f172a; --band-text: #fffaf0; --band-muted: rgba(255,250,240,.76); --peek: .28;
+            --band: #0f172a; --band-text: #fffaf0; --band-muted: rgba(255,250,240,.76);
             display: flex; flex-direction: column; overflow: hidden;
             background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
         }
         .card-head { background: var(--band); color: var(--band-text); }
-        .card-title { display: flex; align-items: center; gap: 18px; padding: 28px 28px 0; min-height: 128px; }
-        .card-title img { width: 84px; height: 84px; border-radius: 22%; flex-shrink: 0; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.12); }
-        .card-title h3 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: 2rem; line-height: 1; letter-spacing: .01em; }
-        .card-title .cat { display: block; margin-top: 6px; font-size: 0.95rem; color: var(--band-muted); }
-        .card-title .soon {
-            display: inline-block; margin-top: 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: .04em;
+        /* The app's logo is each card's main image, over the app's own color. */
+        .card-art { display: flex; justify-content: center; align-items: center; padding: 40px 28px 28px; }
+        .card-art img { width: 152px; height: 152px; border-radius: 22%; box-shadow: 0 18px 36px -14px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12); }
+        .card-title { padding: 0 28px 28px; text-align: center; }
+        .card-title h3 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: 2.1rem; line-height: 1; letter-spacing: .01em; }
+        .card-title .cat { display: block; margin-top: 8px; font-size: 1rem; color: var(--band-muted); }
+        .card-head { position: relative; }
+        .card-head .soon {
+            position: absolute; top: 18px; right: 18px; font-size: 0.8rem; font-weight: 700; letter-spacing: .04em;
             padding: 4px 12px; border-radius: 999px; background: var(--band-text); color: var(--band);
         }
-        /* A genuine App Store screenshot, cropped to the top of the phone. */
-        .card-peek { height: 300px; overflow: hidden; display: flex; justify-content: center; margin-top: 20px; }
-        .card-peek img {
-            flex: none; width: 400px; max-width: none; height: auto; display: block; transform: translateY(calc(var(--peek) * -100%));
-            -webkit-mask: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-                    mask: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-        }
-        .card-peek.icon img { -webkit-mask: none; mask: none; }
-        .card-peek.icon { align-items: center; }
-        .card-peek.icon img { width: 132px; transform: none; }
 
         .card-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
         .card-body > p { color: var(--text-2); font-size: 1.02rem; margin-bottom: 14px; }
@@ -105,11 +98,12 @@
         .more::after { content: ' →'; }
         .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-        .card.provenant { --band: #0f172a; --band-text: #fffaf0; --band-muted: rgba(255,250,240,.76); --peek: .285; }
-        .card.timepiece { --band: #1f3d33; --band-text: #f4efe3; --band-muted: rgba(244,239,227,.78); --peek: .255; }
-        .card.housepour { --band: #f7f1e3; --band-text: #5c1f1b; --band-muted: #6e4a3f; --peek: .235; }
+        .card.provenant { --band: #0f172a; --band-text: #fffaf0; --band-muted: rgba(255,250,240,.76); }
+        .card.timepiece { --band: #1f3d33; --band-text: #f4efe3; --band-muted: rgba(244,239,227,.78); }
+        .card.housepour { --band: #f7f1e3; --band-text: #5c1f1b; --band-muted: #6e4a3f; }
         .card.binderly  { --band: #cfe3cf; --band-text: #001028; --band-muted: #2b3d52; }
-        .card.binderly .card-title img, .card.binderly .card-peek img { border-radius: 0; box-shadow: none; }
+        .card.binderly .card-art img { border-radius: 0; box-shadow: none; }
+        .card.housepour .card-art img { box-shadow: 0 18px 36px -14px rgba(92,31,27,.35), 0 0 0 1px rgba(92,31,27,.08); }
         .card.housepour .card-head { border-bottom: 1px solid var(--border); }
 
         /* ── HOW WE BUILD ── */
@@ -164,12 +158,10 @@
             .hero-actions .btn { flex: 1; }
             .section { padding: 64px 0; }
             .section-head { margin-bottom: 32px; }
-            .card-title { padding: 22px 20px 0; gap: 14px; min-height: 0; }
-            .card-title img { width: 68px; height: 68px; }
-            .card-title h3 { font-size: 1.75rem; }
-            .card-peek { height: 230px; margin-top: 16px; }
-            .card-peek img { width: 330px; }
-            .card-peek.icon img { width: 112px; }
+            .card-art { padding: 32px 20px 22px; }
+            .card-art img { width: 120px; height: 120px; }
+            .card-title { padding: 0 20px 24px; }
+            .card-title h3 { font-size: 1.85rem; }
             .card-body { padding: 20px 20px 24px; }
             .contact-card { padding: 26px; }
         }
@@ -418,15 +410,10 @@
                 <ul class="lineup">
                     <li id="provenant" class="card provenant">
                         <div class="card-head">
+                            <div class="card-art"><img src="assets/provenant-logo.png" alt="" width="152" height="152"></div>
                             <div class="card-title">
-                                <img src="assets/provenant-logo.png" alt="" width="84" height="84">
-                                <div>
-                                    <h3>Provenant</h3>
-                                    <span class="cat">Sports cards, autographs &amp; memorabilia</span>
-                                </div>
-                            </div>
-                            <div class="card-peek">
-                                <img src="assets/screenshots/provenant/iphone/dashboard.webp" width="720" height="1565" loading="lazy" decoding="async" alt="Provenant’s home dashboard with estimated collection value, total return, total spent, realized gains, and total sales.">
+                                <h3>Provenant</h3>
+                                <span class="cat">Sports cards, autographs &amp; memorabilia</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -448,15 +435,10 @@
 
                     <li id="timepiece" class="card timepiece">
                         <div class="card-head">
+                            <div class="card-art"><img src="assets/timepiece.png" alt="" width="152" height="152"></div>
                             <div class="card-title">
-                                <img src="assets/timepiece.png" alt="" width="84" height="84">
-                                <div>
-                                    <h3>Timepiece Tracker</h3>
-                                    <span class="cat">Watch collections</span>
-                                </div>
-                            </div>
-                            <div class="card-peek">
-                                <img src="assets/screenshots/timepiece/iphone/collection.webp" width="720" height="1565" loading="lazy" decoding="async" alt="Timepiece Tracker’s Collection screen with a ledger of total value, return, cost basis, and realized gains above a photo grid of watches.">
+                                <h3>Timepiece Tracker</h3>
+                                <span class="cat">Watch collections</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -478,15 +460,10 @@
 
                     <li id="housepour" class="card housepour">
                         <div class="card-head">
+                            <div class="card-art"><img src="assets/housepour.png" alt="" width="152" height="152"></div>
                             <div class="card-title">
-                                <img src="assets/housepour.png" alt="" width="84" height="84">
-                                <div>
-                                    <h3>Housepour</h3>
-                                    <span class="cat">Home bar &amp; cocktails</span>
-                                </div>
-                            </div>
-                            <div class="card-peek">
-                                <img src="assets/screenshots/housepour/iphone/make-tonight.webp" width="720" height="1565" loading="lazy" decoding="async" alt="Housepour’s Drinks recipe index filtered to cocktails you can make, each marked Can make.">
+                                <h3>Housepour</h3>
+                                <span class="cat">Home bar &amp; cocktails</span>
                             </div>
                         </div>
                         <div class="card-body">
@@ -509,17 +486,12 @@
 
                     <li id="binderly" class="card binderly">
                         <div class="card-head">
+                            <div class="card-art"><img src="assets/binderly.png" alt="" width="152" height="152"></div>
                             <div class="card-title">
-                                <img src="assets/binderly.png" alt="" width="84" height="84">
-                                <div>
-                                    <h3>Binderly</h3>
-                                    <span class="cat">Trading card collections</span>
-                                    <span class="soon">Coming Soon</span>
-                                </div>
+                                <h3>Binderly</h3>
+                                <span class="cat">Trading card collections</span>
                             </div>
-                            <div class="card-peek icon">
-                                <img src="assets/binderly.png" alt="" width="132" height="132">
-                            </div>
+                            <span class="soon">Coming Soon</span>
                         </div>
                         <div class="card-body">
                             <p>Singles and sealed product across Pokémon, Magic, Lorcana, Yu-Gi-Oh!, and One Piece, in one binder.</p>

@@ -66,21 +66,21 @@
         /* ── THE LINEUP ── */
         .lineup { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; list-style: none; }
         .card {
-            --band: #0f172a; --band-text: #fffaf0; --band-muted: rgba(255,250,240,.76);
             display: flex; flex-direction: column; overflow: hidden;
             background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
         }
-        .card-head { background: var(--band); color: var(--band-text); }
+        /* One shared neutral band for every app; the logo carries each app's color. */
+        .card-head { background: var(--surface-2); color: var(--text); border-bottom: 1px solid var(--border); }
         /* The app's logo is each card's main image, over the app's own color. */
         .card-art { display: flex; justify-content: center; align-items: center; padding: 40px 28px 28px; }
-        .card-art img { width: 152px; height: 152px; border-radius: 22%; box-shadow: 0 18px 36px -14px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.12); }
+        .card-art img { width: 152px; height: 152px; border-radius: 22%; box-shadow: 0 16px 32px -14px rgba(20,32,26,.45), 0 0 0 1px var(--border-strong); }
         .card-title { padding: 0 28px 28px; text-align: center; }
         .card-title h3 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: 2.1rem; line-height: 1; letter-spacing: .01em; }
-        .card-title .cat { display: block; margin-top: 8px; font-size: 1rem; color: var(--band-muted); }
+        .card-title .cat { display: block; margin-top: 8px; font-size: 1rem; color: var(--text-2); }
         .card-head { position: relative; }
         .card-head .soon {
             position: absolute; top: 18px; right: 18px; font-size: 0.8rem; font-weight: 700; letter-spacing: .04em;
-            padding: 4px 12px; border-radius: 999px; background: var(--band-text); color: var(--band);
+            padding: 4px 12px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-text);
         }
 
         .card-body { padding: 24px 28px 28px; display: flex; flex-direction: column; flex: 1; }
@@ -98,13 +98,7 @@
         .more::after { content: ' →'; }
         .more:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-        /* Each band uses a contrasting color from the app's own palette, so the logo stands out. */
-        .card.provenant { --band: #f4eee2; --band-text: #0f172a; --band-muted: #4a5268; }
-        .card.timepiece { --band: #c8a070; --band-text: #1f3d33; --band-muted: #2b4238; }
-        .card.housepour { --band: #932f2a; --band-text: #f7f1e3; --band-muted: rgba(247,241,227,.84); }
-        .card.binderly  { --band: #001028; --band-text: #cfe3cf; --band-muted: rgba(207,227,207,.8); }
         .card.binderly .card-art img { border-radius: 0; box-shadow: none; }
-        .card.provenant .card-head { border-bottom: 1px solid var(--border); }
 
         /* ── HOW WE BUILD ── */
         .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; }

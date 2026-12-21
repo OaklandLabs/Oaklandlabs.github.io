@@ -41,29 +41,29 @@
         .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
         .hero h1 { margin: 22px 0 26px; line-height: 0.92; }
         .hero h1 .caps { display: block; font-size: clamp(2.9rem, 7vw, 5.4rem); color: var(--accent); }
-        .hero h1 em {
-            display: block; font-family: var(--serif); font-weight: 400; font-style: italic;
-            font-size: clamp(3.2rem, 8vw, 6.2rem); letter-spacing: -0.02em; color: var(--text); margin-top: 4px;
-        }
+        .hero h1 .caps.alt { color: var(--text); }
         .hero-sub { font-size: 1.15rem; color: var(--text-2); max-width: 520px; margin-bottom: 34px; }
         .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
-        /* The logo, set inside the stadium's seating rings. */
-        .emblem { position: relative; aspect-ratio: 1; width: 100%; max-width: 420px; justify-self: center; display: grid; place-items: center; }
-        /* Seating rows: thin rings in stadium green, fading out toward the rim. */
-        .emblem::before {
-            content: ''; position: absolute; inset: 0; border-radius: 50%;
+        /* The app icons together, over faint stadium seating rings. */
+        .icon-stack { position: relative; height: 400px; width: 100%; max-width: 460px; justify-self: center; }
+        .icon-stack::before {
+            content: ''; position: absolute; left: 50%; top: 50%; width: 440px; height: 440px; translate: -50% -50%; border-radius: 50%;
             background: repeating-radial-gradient(circle, transparent 0 10px, var(--accent) 10px 11px);
-            -webkit-mask: radial-gradient(circle, transparent 0 40%, #000 41%, rgba(0,0,0,.15) 71%);
-                    mask: radial-gradient(circle, transparent 0 40%, #000 41%, rgba(0,0,0,.15) 71%);
-            opacity: .35;
+            -webkit-mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+                    mask: radial-gradient(circle, #000 0 30%, transparent 70%);
+            opacity: .18;
         }
-        .emblem::after {
-            content: ''; position: absolute; inset: 15%; border-radius: 50%;
-            background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--border), 0 0 0 10px var(--bg), 0 0 0 12px var(--accent);
+        .icon-stack a {
+            position: absolute; display: block; border-radius: 24%; overflow: hidden;
+            box-shadow: 0 24px 48px -16px rgba(20,32,26,.4), 0 0 0 1px rgba(0,0,0,.06);
+            transition: transform .25s ease;
         }
-        .emblem picture { position: relative; z-index: 1; width: 62%; }
-        .emblem img { display: block; width: 100%; height: auto; }
+        .icon-stack img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .icon-stack a:nth-child(1) { width: 190px; height: 190px; left: 6%;  top: 28px; transform: rotate(-8deg); z-index: 2; }
+        .icon-stack a:nth-child(2) { width: 160px; height: 160px; right: 4%; top: 6px;  transform: rotate(7deg);  z-index: 1; }
+        .icon-stack a:nth-child(3) { width: 175px; height: 175px; left: 33%; bottom: 8px; transform: rotate(-2deg); z-index: 3; }
+        .icon-stack a:hover { transform: rotate(0) scale(1.04); z-index: 4; }
 
         /* ── SCOREBOARD ── */
         .scoreboard { background: #0f3d26; color: #f6f0e2; }
@@ -80,7 +80,6 @@
         .section + .section { border-top: 1px solid var(--border); }
         .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 48px; align-items: end; margin-bottom: 52px; }
         .section-head h2 { font-family: var(--caps); font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1; margin-top: 14px; }
-        .section-head h2 em { font-family: var(--serif); font-style: italic; text-transform: none; color: var(--accent); }
         .section-head p { color: var(--text-2); max-width: 460px; }
 
         /* ── LINEUP ── */
@@ -103,7 +102,7 @@
         .card-body li { font-size: 0.92rem; color: var(--text-2); padding-left: 20px; position: relative; }
         .card-body li::before { content: ''; position: absolute; left: 0; top: .72em; width: 10px; height: 2px; background: var(--gold); }
         .card-body .fine { font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin: -8px 0 22px; }
-        .card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .card-foot { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
         .pill {
             display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: .08em;
             text-transform: uppercase; padding: 5px 11px; border-radius: 999px;
@@ -166,7 +165,11 @@
         /* ── RESPONSIVE ── */
         @media (max-width: 900px) {
             .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-            .emblem { max-width: 320px; }
+            .icon-stack { height: 320px; max-width: 420px; }
+            .icon-stack::before { width: 360px; height: 360px; }
+            .icon-stack a:nth-child(1) { width: 150px; height: 150px; }
+            .icon-stack a:nth-child(2) { width: 128px; height: 128px; }
+            .icon-stack a:nth-child(3) { width: 140px; height: 140px; }
             .scoreboard .wrap { grid-template-columns: repeat(2, 1fr); }
             .score:nth-child(3) { border-left: 0; padding-left: 0; }
             .score:nth-child(n+3) { border-top: 1px solid rgba(246,240,226,.16); }
@@ -177,7 +180,7 @@
         }
         @media (max-width: 640px) {
             .hero { padding: 52px 0 56px; }
-            .emblem { max-width: 240px; }
+            .icon-stack { display: none; }
             .score { padding: 20px 14px 18px; }
             .score dd { font-size: 2rem; }
             .section { padding: 76px 0; }
@@ -199,14 +202,12 @@
           "url": "https://oaklandlabs.app/",
           "logo": "https://oaklandlabs.app/assets/OaklandLabs.png",
           "email": "support@oaklandlabs.app",
-          "telephone": "+1-509-381-3920",
           "description": "Independent US mobile software company building iOS and Android apps for collectors and enthusiasts.",
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer support",
             "email": "support@oaklandlabs.app",
-            "telephone": "+1-509-381-3920",
-            "availableLanguage": "English"
+              "availableLanguage": "English"
           },
           "sameAs": [
             "https://www.linkedin.com/company/oaklandlabs/"
@@ -409,18 +410,17 @@
             <div class="wrap hero-grid">
                 <div>
                     <p class="kicker">Oakland Labs · Independent app studio</p>
-                    <h1><span class="caps">Apps for</span><span class="caps">people who</span><em>keep things.</em></h1>
+                    <h1><span class="caps">Apps for</span><span class="caps">people who</span><span class="caps alt">keep things.</span></h1>
                     <p class="hero-sub">Signed baseballs, a watch box, a shelf of bottles, a binder of cards. We make iPhone and Android apps for the things people collect, each one built around a single kind of collection.</p>
                     <div class="hero-actions">
                         <a href="#apps" class="btn btn-primary">See the lineup</a>
                         <a href="#contact" class="btn btn-ghost">Get in touch</a>
                     </div>
                 </div>
-                <div class="emblem" aria-hidden="true">
-                    <picture>
-                        <source media="(prefers-color-scheme: dark)" srcset="assets/OaklandLabs-dark.png">
-                        <img src="assets/OaklandLabs.png" alt="" width="640" height="640">
-                    </picture>
+                <div class="icon-stack" aria-hidden="true">
+                    <a href="#provenant" tabindex="-1"><img src="assets/provenant-logo.png" alt=""></a>
+                    <a href="#timepiece" tabindex="-1"><img src="assets/timepiece.png" alt=""></a>
+                    <a href="#housepour" tabindex="-1"><img src="assets/housepour.png" alt=""></a>
                 </div>
             </div>
         </section>
@@ -430,7 +430,7 @@
                 <div class="score"><dt>Out now</dt><dd>3 <small>apps</small></dd></div>
                 <div class="score"><dt>On deck</dt><dd>1 <small>Binderly</small></dd></div>
                 <div class="score"><dt>Plays on</dt><dd>iOS <small>&amp; Android</small></dd></div>
-                <div class="score"><dt>Collections sold</dt><dd>0 <small>ever</small></dd></div>
+                <div class="score"><dt>Cost to start</dt><dd>Free <small>every app</small></dd></div>
             </dl>
         </section>
 
@@ -439,7 +439,7 @@
                 <div class="section-head">
                     <div>
                         <p class="kicker">The lineup</p>
-                        <h2>One app per <em>collection</em></h2>
+                        <h2>One app per collection</h2>
                     </div>
                     <p>Each app knows its subject, from slab grades and service intervals to fill levels and set lists. Three are free to download on iPhone and Android now. Binderly is next.</p>
                 </div>
@@ -562,7 +562,7 @@
                 <div class="section-head">
                     <div>
                         <p class="kicker">House rules</p>
-                        <h2>How we <em>build</em></h2>
+                        <h2>How we build</h2>
                     </div>
                     <p>Three rules every Oakland Labs app follows.</p>
                 </div>
@@ -589,7 +589,7 @@
                     <p class="kicker">About</p>
                     <h2>A small studio</h2>
                     <p>Oakland Labs LLC is an independent software company in the United States. We build iPhone and Android apps for people with a collection to look after, and we build one at a time.</p>
-                    <p>Each app goes deep on its subject instead of trying to track everything. That’s why there are four of them.</p>
+                    <p>Each app goes deep on its subject instead of trying to track everything.</p>
                     <ol class="timeline">
                         <li><time datetime="2026-07">July 2026</time><a href="provenant/about/">Provenant</a> for sports memorabilia</li>
                         <li><time datetime="2026-09">September 2026</time><a href="timepiece/">Timepiece Tracker</a> for watches</li>
@@ -599,18 +599,10 @@
                 </div>
                 <div id="contact" class="contact-card">
                     <h3>Talk to us</h3>
-                    <p>Questions, bug reports, feature ideas, or partnerships.</p>
+                    <p>Questions, bug reports, feature ideas, or partnerships. Email us any time.</p>
                     <a href="mailto:support@oaklandlabs.app" class="contact-row">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         <div><small>Email</small><span>support@oaklandlabs.app</span></div>
-                    </a>
-                    <a href="tel:+15093813920" class="contact-row">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.67 9.81 19.79 19.79 0 01.61 1.18 2 2 0 012.6 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.95-.95a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.5v2.42z"/></svg>
-                        <div><small>Phone</small><span>(509) 381-3920</span></div>
-                    </a>
-                    <a href="https://www.linkedin.com/company/oaklandlabs/" target="_blank" rel="noopener" class="contact-row">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-                        <div><small>LinkedIn</small><span>Oakland Labs</span></div>
                     </a>
                 </div>
             </div>

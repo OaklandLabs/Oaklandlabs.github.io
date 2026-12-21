@@ -274,6 +274,106 @@ div.store-btn, span.store-btn { background: var(--surface-2); color: var(--muted
 .support-card h3 { font-size: 1rem; font-weight: 650; margin-bottom: 6px; }
 .support-card p { font-size: 0.9rem; color: var(--text-2); }
 
+/* ════════════ APP THEMES ════════════
+ * An app landing page can add one of these classes to <body> next to page-app
+ * (e.g. class="page-app app-housepour") to take on that app's own palette and
+ * display face, from the app's theme tokens. They restyle only the page body:
+ * the shared header and footer, and the legal and support pages, stay neutral.
+ * Each page loads its own display font in its Google Fonts link.
+ *
+ *   --hero-tint      the app's ground color, faded into --bg behind the hero
+ *   --display        face for the hero title and section titles
+ *   --display-h1 / --display-title   their weights
+ *   --display-track  letter-spacing for those titles
+ *   --store-bg / --store-text        the App Store and Google Play buttons
+ */
+.page-app {
+    --hero-tint: var(--bg);
+    --display: var(--serif);
+    --display-h1: 400;
+    --display-title: 400;
+    --display-track: -0.02em;
+    --store-bg: var(--btn-bg);
+    --store-text: var(--btn-text);
+}
+body.page-app {
+    background: var(--bg) linear-gradient(to bottom, var(--hero-tint) 0, var(--bg) 760px) no-repeat;
+}
+.page-app .hero h1 { font-family: var(--display); font-weight: var(--display-h1); letter-spacing: var(--display-track); }
+.page-app .section-title { font-family: var(--display); font-weight: var(--display-title); letter-spacing: var(--display-track); }
+.page-app .store-btn { background: var(--store-bg); color: var(--store-text); }
+
+/* Housepour: a cream notebook with oxblood ink (src/ui/theme/notebook.ts). */
+.app-housepour {
+    --hero-tint: #f7f0df;
+    --accent: #932f2a;
+    --accent-soft: #f4e4d9;
+    --gold: #824e43;
+    --store-bg: #292d25;
+    --store-text: #ffffff;
+    --display: 'Fraunces', var(--serif);
+    --display-h1: 600;
+    --display-title: 400;
+    --display-track: -0.015em;
+}
+/* Provenant: aged paper, navy ink and stitch red (src/theme/colors.ts). */
+.app-provenant {
+    --hero-tint: #f4eee2;
+    --accent: #b8322a;
+    --accent-soft: #f6e1dc;
+    --gold: #b8322a;
+    --store-bg: #0f172a;
+    --store-text: #fffaf0;
+    --display: 'Oswald', 'Arial Narrow', sans-serif;
+    --display-h1: 600;
+    --display-title: 500;
+    --display-track: 0;
+}
+/* Timepiece Tracker: ivory paper, bench-felt green and brass (src/theme/colors.ts). */
+.app-timepiece {
+    --hero-tint: #f4efe3;
+    --accent: #2f5d4a;
+    --accent-soft: #dce7e0;
+    --gold: #76593a;
+    --store-bg: #1f3d33;
+    --store-text: #f4efe3;
+    --display: 'Marcellus', var(--serif);
+    --display-h1: 400;
+    --display-title: 400;
+    --display-track: 0;
+}
+@media (prefers-color-scheme: dark) {
+    /* Housepour's own dark notebook (src/ui/theme/appearance.ts). */
+    .app-housepour {
+        --hero-tint: #201f1b;
+        --accent: #f0a29a;
+        --accent-soft: #3b2b29;
+        --gold: #d39c91;
+        --store-bg: #f3eadb;
+        --store-text: #201f1b;
+    }
+    /* Provenant and Timepiece have no dark mode; these come from their hero
+       bands (Provenant's navy, Timepiece's bench mat). */
+    .app-provenant {
+        --hero-tint: #121a2e;
+        --accent: #f08a80;
+        --accent-soft: #2d1513;
+        --gold: #e0b45c;
+        --store-bg: #fffaf0;
+        --store-text: #0f172a;
+    }
+    .app-timepiece {
+        --hero-tint: #13241e;
+        --accent: #c8a070;
+        --accent-soft: #1c3329;
+        --gold: #ddbe8e;
+        --store-bg: #f4efe3;
+        --store-text: #1f3d33;
+    }
+}
+.app-provenant .hero h1 { font-size: clamp(3rem, 7.5vw, 4.6rem); line-height: 1.05; }
+.app-provenant .section-title { line-height: 1.12; }
+
 /* ════════════ DOCUMENT PAGES (legal / support) ════════════ */
 .page-doc main { max-width: 760px; margin: 0 auto; padding: 56px 24px 0; width: 100%; }
 .page-doc .back-links { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 32px; }

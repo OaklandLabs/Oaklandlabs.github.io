@@ -49,6 +49,13 @@ a class on `<body>` that selects its layout:
 Every page has the same header and footer markup; the footer's last column links to the legal
 pages of the app the page belongs to. When adding a page, copy the header/footer from a sibling
 page of the same type. Fonts are Inter (text) and Instrument Serif (headings).
+
+Released app landing pages also carry an app theme class next to `page-app`: `app-housepour`,
+`app-provenant`, or `app-timepiece`. It swaps in that app's palette (accent, section labels, a hero
+tint, store buttons) and display face (Fraunces, Oswald, Marcellus) for the hero and section
+titles, with a dark variant for each. Values come from each app's theme tokens; keep them in sync
+when an app's brand changes. The page loads its display face in its own Google Fonts link. The
+header, footer, legal, and support pages stay in the neutral Oakland Labs style.
 Edit the files, push to `main`, and GitHub Pages redeploys automatically.
 
 ## Architecture

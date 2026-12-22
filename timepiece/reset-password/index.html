@@ -33,14 +33,14 @@
     <main>
         <img src="../../assets/timepiece.png" alt="Timepiece Tracker" class="app-icon">
         <h1 id="headline">Reset your password</h1>
-        <p class="tagline" id="tagline">Opening Timepiece Tracker so you can choose a new password…</p>
+        <p class="tagline" id="tagline">Taking you to the password reset page…</p>
 
         <div class="actions">
-            <a class="btn btn-primary" id="open-app" href="#" hidden>Open in Timepiece Tracker</a>
+            <a class="btn btn-primary" href="../auth/reset/">Continue</a>
             <a class="btn btn-secondary" href="../index.html">Download Timepiece Tracker</a>
         </div>
 
-        <p class="sub" id="sub" hidden>Already have the app? Tap "Open in Timepiece Tracker" above. This link expires after a short time — if it doesn't work, request a new one from the app's sign-in screen.</p>
+        
     </main>
 
     <footer class="site-footer">
@@ -84,67 +84,10 @@
     </footer>
 
     <script>
-        (function () {
-            // The app handles this scheme and reads the Supabase recovery
-            // params off the query string.
-            var DEEP_LINK_BASE = "timepiece://reset-password";
-
-            var headline = document.getElementById("headline");
-            var tagline = document.getElementById("tagline");
-            var sub = document.getElementById("sub");
-            var openBtn = document.getElementById("open-app");
-
-            function fail(title, body) {
-                headline.textContent = title;
-                tagline.textContent = body;
-            }
-
-            // Supabase puts recovery params in the query string (token_hash flow)
-            // or in the URL fragment (implicit flow), depending on the template.
-            var search = new URLSearchParams(window.location.search);
-            var hash = new URLSearchParams((window.location.hash || "").replace(/^#/, ""));
-
-            function get(key) {
-                return search.get(key) || hash.get(key) || "";
-            }
-
-            // Expired / already-used links come back with an error instead of a token.
-            var error = get("error") || get("error_code");
-            if (error) {
-                fail(
-                    "This link has expired",
-                    "Password reset links are only valid for a short time and can be used once. Open Timepiece Tracker, tap “Forgot password?” on the sign-in screen, and we'll email you a fresh link."
-                );
-                return;
-            }
-
-            var forward = new URLSearchParams();
-            ["token_hash", "token", "access_token", "refresh_token", "code", "type"].forEach(function (key) {
-                var value = get(key);
-                if (value) forward.set(key, value);
-            });
-
-            if (!forward.has("token_hash") && !forward.has("token") &&
-                !forward.has("access_token") && !forward.has("code")) {
-                fail(
-                    "Invalid reset link",
-                    "This password reset link is missing its token. Open Timepiece Tracker, tap “Forgot password?” on the sign-in screen, and we'll email you a new one."
-                );
-                return;
-            }
-
-            if (!forward.has("type")) forward.set("type", "recovery");
-
-            var deepLink = DEEP_LINK_BASE + "?" + forward.toString();
-
-            openBtn.href = deepLink;
-            openBtn.hidden = false;
-            sub.hidden = false;
-
-            // Attempt to open the app immediately. If it isn't installed the
-            // user stays here with the manual button and a download link.
-            window.location.href = deepLink;
-        })();
+        // Superseded by /timepiece/auth/reset/, which can set the password on the
+        // web or hand the link to the app (timepiece://auth/new-password). Links
+        // already sent here are forwarded with their query and fragment intact.
+        window.location.replace("../auth/reset/" + window.location.search + window.location.hash);
     </script>
 
 </body>

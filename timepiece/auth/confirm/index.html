@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm your email | Timepiece Tracker</title>
+    <meta name="description" content="Confirm the email address on your Timepiece Tracker account.">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" type="image/png" href="../../../assets/timepiece-email.png">
+    <meta name="theme-color" content="#f6f0e2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1310" media="(prefers-color-scheme: dark)">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Marcellus&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../../assets/site.css">
+    <style>
+        /* Timepiece Tracker's auth pages: the site's page-card, plus fields. */
+        .tp-form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; text-align: left; margin-bottom: 8px; }
+        .tp-form label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+        .tp-form input { width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; font-size: 1rem; color: var(--text);
+            background: var(--surface); border: 2px solid var(--border-strong); border-radius: 10px; }
+        .tp-form input:focus { outline: none; border-color: var(--text); }
+        .tp-form .btn { width: 100%; justify-content: center; }
+        .tp-error { color: #dc2626; font-size: 0.92rem; min-height: 1.2em; }
+        .tp-hint { color: var(--muted); font-size: 0.85rem; }
+        .tp-wordmark { font-family: 'Marcellus', var(--serif); font-size: 1.25rem; color: var(--text-2); margin: -16px 0 18px; }
+    </style>
+</head>
+<body class="page-card">
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a href="/" class="brand">
+                <img src="../../../assets/oakland-favicon.png" alt="" width="40" height="40">
+                Oakland Labs
+            </a>
+            <nav class="nav" aria-label="Main">
+                <a href="/#apps">The Lineup</a>
+                <a href="/#about">About</a>
+                <a href="/#contact" class="nav-cta">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <img src="../../../assets/timepiece.png" alt="Timepiece Tracker" class="app-icon">
+        <div class="tp-wordmark">Timepiece Tracker</div>
+        <h1 id="headline">Confirm your email</h1>
+        <p class="tagline" id="tagline">One tap and your Timepiece Tracker account is ready.</p>
+        <div class="actions" id="confirm-actions">
+            <button class="btn btn-primary" id="confirm" type="button">Confirm my email</button>
+        </div>
+        <div class="actions" id="done-actions" hidden>
+            <a class="btn btn-primary" id="open-app" href="timepiece://auth/sign-in">Open Timepiece Tracker</a>
+        </div>
+        <p class="sub" id="note">You can close this page afterwards.</p>
+    </main>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="/" class="brand">
+                        <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="../../../assets/OaklandLabs-dark.png">
+                            <img src="../../../assets/OaklandLabs.png" alt="Oakland Labs" width="112" height="112">
+                        </picture>
+                    </a>
+                    <p>Independent apps for collectors and enthusiasts.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Apps</h4>
+                    <a href="/provenant/about/">Provenant</a>
+                    <a href="/timepiece/">Timepiece Tracker</a>
+                    <a href="/housepour/">Housepour</a>
+                    <a href="/binderly/">Binderly</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="/#about">About</a>
+                    <a href="/#contact">Contact</a>
+                    <a href="https://www.linkedin.com/company/oaklandlabs/" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Timepiece Tracker</h4>
+                    <a href="/timepiece/privacy/">Privacy Policy</a>
+                    <a href="/timepiece/terms/">Terms of Service</a>
+                    <a href="/timepiece/delete-account/">Delete Account</a>
+                    <a href="/timepiece/support/">Support</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Oakland Labs LLC. All rights reserved.</span>
+                <a href="mailto:support@oaklandlabs.app">support@oaklandlabs.app</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Timepiece Tracker's Supabase project. The publishable key is public by
+        // design (it ships in the app); row-level security protects the data.
+        // These pages call Supabase Auth's REST API directly, so they need no
+        // client library.
+        var SUPABASE_URL = "https://zdcbwdyxlfgmfdowjamf.supabase.co";
+        var SUPABASE_KEY = "sb_publishable_UBEFGFY-1WCpo_jEw4kcJg_Pk7AKBod";
+        function auth(path, method, body, token) {
+            var headers = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+            if (token) headers["Authorization"] = "Bearer " + token;
+            return fetch(SUPABASE_URL + "/auth/v1/" + path, {
+                method: method, headers: headers, body: body ? JSON.stringify(body) : undefined
+            }).then(function (res) {
+                return res.json().catch(function () { return {}; }).then(function (json) {
+                    if (!res.ok) {
+                        var err = new Error(json.msg || json.message || json.error_description || "Request failed");
+                        err.status = res.status;
+                        throw err;
+                    }
+                    return json;
+                });
+            });
+        }
+        // Ends the session a link made, so it can't outlive the page.
+        function logout(token) {
+            return auth("logout", "POST", null, token).catch(function () {});
+        }
+        var params = new URLSearchParams(window.location.search);
+        var hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        function $(id) { return document.getElementById(id); }
+        function show(title, body) {
+            $("headline").textContent = title;
+            $("tagline").textContent = body;
+        }
+        // Supabase reports a dead link in the query or the fragment.
+        var linkError = params.get("error_description") || hash.get("error_description") ||
+            params.get("error") || hash.get("error");
+        var tokenHash = params.get("token_hash");
+        // "email" confirms a new account; "email_change" confirms a new address.
+        var type = params.get("type") === "email_change" ? "email_change" : "email";
+        if (type === "email_change") {
+            show("Confirm your new email", "Tap below to switch your Timepiece Tracker account to this address.");
+            $("confirm").textContent = "Confirm my new email";
+        }
+        function dead(message) {
+            $("confirm-actions").hidden = true;
+            $("done-actions").hidden = false;
+            show("This link didn't work", message);
+            $("note").textContent = "Need a hand? Email support@oaklandlabs.app.";
+        }
+        var EXPIRED = type === "email_change"
+            ? "It has expired or was already used. Change your email again in Timepiece Tracker under Settings → Account to get a fresh link."
+            : "It has expired or was already used. Open Timepiece Tracker and sign in; if your email isn't confirmed yet, sign up again to get a fresh link.";
+        if (linkError) {
+            dead(EXPIRED);
+        } else if (!tokenHash) {
+            dead("It's missing its confirmation code. Open the link straight from your email.");
+        }
+        // Confirming waits for a tap: mail security scanners open links before
+        // people do, and a one-time link they open is used up.
+        $("confirm").addEventListener("click", function () {
+            var btn = $("confirm");
+            var label = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = "Confirming…";
+            auth("verify", "POST", { type: type, token_hash: tokenHash })
+                .then(function (session) {
+                    // The change is made server-side; this page keeps no session.
+                    if (session && session.access_token) logout(session.access_token);
+                    $("confirm-actions").hidden = true;
+                    $("done-actions").hidden = false;
+                    show(
+                        type === "email_change" ? "Email updated" : "You're confirmed",
+                        type === "email_change"
+                            ? "Your Timepiece Tracker account now uses this address. Sign in with it next time."
+                            : "Your Timepiece Tracker account is ready. Open the app and sign in."
+                    );
+                    $("note").textContent = "Not on your phone? Open Timepiece Tracker there and sign in with this email.";
+                })
+                .catch(function () {
+                    btn.disabled = false;
+                    btn.textContent = label;
+                    dead(EXPIRED);
+                });
+        });
+    </script>
+</body>
+</html>

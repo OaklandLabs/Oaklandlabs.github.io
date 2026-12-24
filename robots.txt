@@ -1,5 +1,6 @@
 # robots.txt for https://oaklandlabs.app
-# Oakland Labs LLC — makers of Provenant, Timepiece Tracker, Housepour, and Binderly.
+# Oakland Labs LLC — makers of Provenant, Timepiece Tracker, Housepour, Binderly,
+# and Is This Common Knowledge?
 #
 # Everything public on this site is meant to be found, by search engines and
 # by AI assistants alike. A plain-text summary for language models lives at

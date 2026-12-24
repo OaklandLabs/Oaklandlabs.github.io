@@ -102,6 +102,12 @@
            up to match the other logos' visible size. */
         .card.binderly .card-art img { border-radius: 0; box-shadow: none; transform: scale(1.1); filter: drop-shadow(0 12px 14px rgba(20,32,26,.28)); }
 
+        /* An odd card out at the end spans the row, with its logo beside the copy. */
+        @media (min-width: 701px) {
+            .card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+            .card:last-child:nth-child(odd) .card-head { display: flex; flex-direction: column; justify-content: center; border-bottom: 0; border-right: 1px solid var(--border); }
+        }
+
         /* ── HOW WE BUILD ── */
         .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; }
         .rule { border-top: 3px solid var(--accent); padding-top: 22px; }
@@ -352,6 +358,26 @@
                 "applicationSubCategory": "Trading card game collection management",
                 "creativeWorkStatus": "Coming soon"
               }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "WebApplication",
+                "@id": "https://isthiscommonknowledge.com/#app",
+                "name": "Is This Common Knowledge?",
+                "url": "https://isthiscommonknowledge.com/",
+                "image": "https://oaklandlabs.app/assets/common-knowledge.png",
+                "description": "Is This Common Knowledge? is a website where you vote anonymously on whether you know something, then see how many other people knew it too. It has a daily question, themed question packs, and group votes.",
+                "operatingSystem": "Any",
+                "applicationCategory": "GameApplication",
+                "publisher": {
+                  "@id": "https://oaklandlabs.app/#organization"
+                },
+                "author": {
+                  "@id": "https://oaklandlabs.app/#organization"
+                }
+              }
             }
           ],
           "@id": "https://oaklandlabs.app/#app-list"
@@ -503,6 +529,28 @@
                             </div>
                         </div>
                     </li>
+
+                    <li id="common-knowledge" class="card common-knowledge">
+                        <div class="card-head">
+                            <div class="card-art"><img src="assets/common-knowledge.png" alt="" width="152" height="152"></div>
+                            <div class="card-title">
+                                <h3>Is This Common Knowledge?</h3>
+                                <span class="cat">What people really know</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p>Everyone knows that. Or do they? Vote anonymously and find out what other people know.</p>
+                            <ul>
+                                <li>A new daily question, plus themed question packs</li>
+                                <li>Predict the crowd before you see the results</li>
+                                <li>Group votes with friends, by invite link</li>
+                            </ul>
+                            <div class="card-foot">
+                                <div class="badges"><span class="launch">Play in your browser</span></div>
+                                <a href="https://isthiscommonknowledge.com/" class="more" target="_blank" rel="noopener">Visit Is This Common Knowledge?</a>
+                            </div>
+                        </div>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -570,6 +618,7 @@
                     <a href="/timepiece/">Timepiece Tracker</a>
                     <a href="/housepour/">Housepour</a>
                     <a href="/binderly/">Binderly</a>
+                    <a href="https://isthiscommonknowledge.com/" target="_blank" rel="noopener">Is This Common Knowledge?</a>
                 </div>
                 <div class="footer-col">
                     <h4>Company</h4>

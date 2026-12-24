@@ -7,7 +7,8 @@ Collection** (a multi-game trading card collection tracker, coming soon). Hosted
 **[oaklandlabs.app](https://oaklandlabs.app)**.
 
 Each app owns a directory (`provenant/`, `timepiece/`, `binderly/`, `housepour/`) holding its own landing page, legal pages,
-and deep-link/email landing pages. The root-level `privacy.html` / `terms.html` /
+and deep-link/email landing pages. **Is This Common Knowledge?** is a web product on its own domain
+([isthiscommonknowledge.com](https://isthiscommonknowledge.com/)), so it has no directory here, only a homepage card and footer link. The root-level `privacy.html` / `terms.html` /
 `delete-account.html` predate that split and cover Provenant; the app-scoped copies under
 `timepiece/` are the ones the Timepiece Tracker app links to.
 

@@ -26,6 +26,7 @@ User-agent: MistralAI-User
 User-agent: cohere-ai
 User-agent: CCBot
 Disallow: /provenant/unsubscribe/
+Disallow: /provenant/social-review/
 Disallow: /timepiece/unsubscribe/
 Allow: /
 
@@ -33,6 +34,7 @@ Allow: /
 User-agent: *
 # One-click email unsubscribe pages: nothing to index, and never worth a crawl.
 Disallow: /provenant/unsubscribe/
+Disallow: /provenant/social-review/
 Disallow: /timepiece/unsubscribe/
 Allow: /
 

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review posts | Provenant</title>
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" type="image/png" href="../../assets/oakland-favicon.png">
+    <link rel="stylesheet" href="../../assets/site.css">
+    <style>
+        main.review { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+        .review h1 { margin: 0 0 8px; }
+        .review section { margin-top: 32px; padding-top: 24px; border-top: 1px solid currentColor; }
+        .review textarea { width: 100%; box-sizing: border-box; min-height: 120px; padding: 12px; font: inherit;
+            line-height: 1.5; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 8px; }
+        .review .meta { display: flex; justify-content: space-between; gap: 16px; margin: 8px 0 16px; font-size: 14px; }
+        .review .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+        .review [role="alert"] { font-weight: 600; }
+    </style>
+</head>
+<body>
+    <main class="review">
+        <h1>Review posts</h1>
+        <p id="state" role="status">Loading…</p>
+        <p id="error" role="alert" hidden></p>
+        <div class="buttons"><button class="btn btn-secondary" id="pause" type="button" hidden></button></div>
+        <div id="posts"></div>
+    </main>
+
+    <script>
+        (function () {
+            // Opening this page only lists posts. Nothing changes until a button is pressed.
+            var FUNCTION_URL = "https://xbwdrotfwiojupjphjzt.supabase.co/functions/v1/social-review";
+            var LABELS = {
+                draft: "Waiting for you",
+                approved: "Approved. Goes out from noon Eastern",
+                skipped: "Skipped",
+                sent: "Sent"
+            };
+            var token = location.hash.slice(1);
+            var state = document.getElementById("state");
+            var error = document.getElementById("error");
+            var pause = document.getElementById("pause");
+            var list = document.getElementById("posts");
+
+            function make(tag, text, className) {
+                var el = document.createElement(tag);
+                if (text) el.textContent = text;
+                if (className) el.className = className;
+                return el;
+            }
+
+            function setBusy(busy) {
+                document.querySelectorAll("button").forEach(function (b) { b.disabled = busy; });
+            }
+
+            function send(action, fields) {
+                setBusy(true);
+                error.hidden = true;
+                return fetch(FUNCTION_URL, {
+                    method: "POST",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify(Object.assign({ token: token, action: action }, fields))
+                })
+                    .then(function (resp) {
+                        return resp.json().then(function (data) {
+                            if (!resp.ok) throw new Error(data.error || "Something went wrong. Try again.");
+                            render(data);
+                        });
+                    })
+                    .catch(function (e) {
+                        if (state.textContent === "Loading…") state.textContent = "";
+                        error.textContent = e.message;
+                        error.hidden = false;
+                    })
+                    .then(function () { setBusy(false); });
+            }
+
+            function card(post) {
+                var section = make("section");
+                var box = make("textarea");
+                var meta = make("div", "", "meta");
+                var count = make("span");
+                var source = make("a", "Source: " + post.source_name);
+                var buttons = make("div", "", "buttons");
+                var done = post.status === "sent";
+
+                box.value = post.body;
+                box.readOnly = done;
+                box.setAttribute("aria-label", "Post text");
+                // The server makes the real check. X counts some symbols as two.
+                function update() { count.textContent = box.value.length + " / 280"; }
+                box.addEventListener("input", update);
+                update();
+
+                if (/^https:\/\//.test(post.source_url)) source.href = post.source_url;
+                source.target = "_blank";
+                source.rel = "noopener noreferrer";
+                meta.append(source, count);
+
+                section.append(make("p", LABELS[post.status]), box, meta);
+                if (!done) {
+                    var approve = make("button", post.status === "approved" ? "Save changes" : "Approve", "btn btn-primary");
+                    approve.type = "button";
+                    approve.addEventListener("click", function () { send("approve", { id: post.id, body: box.value }); });
+                    buttons.append(approve);
+                    if (post.status !== "skipped") {
+                        var skip = make("button", "Skip", "btn btn-secondary");
+                        skip.type = "button";
+                        skip.addEventListener("click", function () { send("skip", { id: post.id }); });
+                        buttons.append(skip);
+                    }
+                    section.append(buttons);
+                }
+                return section;
+            }
+
+            function render(data) {
+                state.textContent = data.paused
+                    ? "Posting is paused. Nothing goes out until you resume it."
+                    : "Posting is on.";
+                pause.hidden = false;
+                pause.textContent = data.paused ? "Resume posting" : "Pause posting";
+                pause.onclick = function () { send(data.paused ? "resume" : "pause"); };
+                list.replaceChildren.apply(list, data.posts.map(card));
+                if (!data.posts.length) list.append(make("p", "No posts to review right now."));
+            }
+
+            if (token) send("list");
+            else state.textContent = "Open this page from the link in your review email.";
+        })();
+    </script>
+</body>
+</html>
